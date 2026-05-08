@@ -3,840 +3,1158 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>🇮🇹 意大利深度旅行 · 北→南动线全攻略</title>
+<title>🇮🇹 意大利18天深度游 · 南→北完整行程</title>
 <style>
 :root{
   --green:#009246;--red:#ce2b37;--gold:#e8a020;
-  --dark:#12141a;--text:#222;--muted:#666;
-  --bg:#f5f3ee;--white:#fff;--border:#e0ddd6;
-  --shadow:0 2px 16px rgba(0,0,0,.07);
+  --dark:#0f1623;--text:#1e1e2e;--muted:#6b7280;
+  --bg:#f7f5f0;--white:#fff;--border:#e5e2d9;
+  --shadow:0 2px 20px rgba(0,0,0,.07);
+  --radius:16px;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'PingFang SC','Noto Sans SC','Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+body{font-family:'PingFang SC','Noto Sans SC','Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:14px;}
 
-/* ── HERO ── */
+/* HERO */
 .hero{
-  background:linear-gradient(160deg,#0a1628 0%,#1a3a2a 50%,#0d1f0a 100%);
-  color:#fff;padding:56px 24px 44px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#0a0f1e 0%,#1a2e1a 55%,#0e1a08 100%);
+  color:#fff;padding:52px 20px 40px;text-align:center;position:relative;overflow:hidden;
 }
-.hero-map{position:absolute;top:0;left:0;right:0;bottom:0;opacity:.06;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 5 Q45 15 40 30 Q45 45 30 55 Q15 45 20 30 Q15 15 30 5Z' fill='none' stroke='white' stroke-width='1'/%3E%3C/svg%3E") repeat;}
-.hero-flag{font-size:52px;margin-bottom:10px;}
-.hero h1{font-size:clamp(22px,4.5vw,40px);font-weight:900;letter-spacing:-0.5px;margin-bottom:8px;}
-.hero-sub{font-size:15px;opacity:.75;margin-bottom:22px;}
-.hero-stats{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;}
-.stat{text-align:center;}
-.stat-num{font-size:28px;font-weight:900;color:var(--gold);}
-.stat-label{font-size:11px;opacity:.6;text-transform:uppercase;letter-spacing:1px;}
+.hero-deco{position:absolute;top:0;left:0;right:0;bottom:0;
+  background:radial-gradient(ellipse at 20% 50%,rgba(0,146,70,.15) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 30%,rgba(206,43,55,.1) 0%,transparent 60%);
+}
+.hero-flag{font-size:50px;margin-bottom:10px;position:relative;}
+.hero h1{font-size:clamp(20px,4vw,36px);font-weight:900;letter-spacing:-.5px;margin-bottom:8px;position:relative;}
+.hero-sub{font-size:14px;opacity:.7;margin-bottom:24px;position:relative;}
+.hero-stats{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;position:relative;}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 20px;text-align:center;}
+.stat-n{font-size:24px;font-weight:900;color:var(--gold);}
+.stat-l{font-size:10px;opacity:.55;letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
 
-/* ── NAV PILLS ── */
-.nav-strip{
-  background:var(--dark);padding:0 20px;
-  display:flex;gap:4px;overflow-x:auto;white-space:nowrap;
-  scrollbar-width:none;position:sticky;top:0;z-index:100;
+/* STICKY NAV */
+.sticky-nav{
+  position:sticky;top:0;z-index:200;
+  background:var(--dark);
+  display:flex;gap:0;overflow-x:auto;scrollbar-width:none;
+  border-bottom:1px solid rgba(255,255,255,.08);
 }
-.nav-strip::-webkit-scrollbar{display:none;}
-.nav-pill{
-  display:inline-block;padding:12px 18px;font-size:12px;font-weight:700;
-  color:rgba(255,255,255,.5);cursor:pointer;border-bottom:3px solid transparent;
-  transition:all .2s;white-space:nowrap;text-decoration:none;
+.sticky-nav::-webkit-scrollbar{display:none;}
+.nav-item{
+  flex-shrink:0;padding:12px 16px;
+  font-size:11px;font-weight:700;color:rgba(255,255,255,.45);
+  cursor:pointer;border-bottom:2px solid transparent;
+  transition:all .2s;text-decoration:none;white-space:nowrap;
 }
-.nav-pill:hover,.nav-pill.active{color:#fff;border-bottom-color:var(--gold);}
+.nav-item:hover,.nav-item.on{color:#fff;border-bottom-color:var(--gold);}
 
-/* ── MODULE BLOCK ── */
-.module{padding:0;margin-bottom:0;}
-.module-header{
-  padding:28px 28px 20px;
-  display:flex;align-items:flex-start;gap:20px;
-  border-bottom:1px solid var(--border);
+/* OVERVIEW STRIP */
+.overview{
+  background:var(--dark);color:#fff;
+  padding:24px 20px;
+  display:flex;gap:0;overflow-x:auto;scrollbar-width:none;
 }
-.module-index{
-  width:48px;height:48px;border-radius:12px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:20px;font-weight:900;color:#fff;flex-shrink:0;
+.overview::-webkit-scrollbar{display:none;}
+.ov-seg{
+  flex-shrink:0;min-width:140px;padding:14px 18px;
+  border-right:1px solid rgba(255,255,255,.08);
+  cursor:pointer;transition:background .2s;
 }
-.module-meta{flex:1;}
-.module-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;opacity:.6;}
-.module-title{font-size:clamp(17px,3vw,24px);font-weight:900;color:var(--dark);}
-.module-tagline{font-size:13px;color:var(--muted);margin-top:4px;}
-.module-days{
-  display:flex;flex-direction:column;align-items:center;flex-shrink:0;
+.ov-seg:last-child{border-right:none;}
+.ov-seg:hover{background:rgba(255,255,255,.05);}
+.ov-icon{font-size:20px;margin-bottom:4px;}
+.ov-name{font-size:13px;font-weight:800;}
+.ov-cities{font-size:11px;opacity:.45;margin-top:2px;}
+.ov-days{font-size:18px;font-weight:900;color:var(--gold);margin-top:4px;}
+
+/* MODULE WRAPPER */
+.mod{margin:20px 16px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--white);}
+@media(max-width:480px){.mod{margin:14px 10px;}}
+
+/* MODULE HEADER */
+.mod-head{padding:22px 22px 18px;border-bottom:1px solid var(--border);}
+.mod-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px;}
+.mod-num{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;flex-shrink:0;}
+.mod-info{flex:1;}
+.mod-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.5;margin-bottom:3px;}
+.mod-title{font-size:clamp(15px,2.5vw,20px);font-weight:900;color:var(--dark);}
+.mod-sub{font-size:12px;color:var(--muted);margin-top:3px;}
+.mod-meta{display:flex;gap:10px;flex-wrap:wrap;}
+.meta-chip{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--bg);}
+
+/* ROUTE BAR */
+.route-bar{
+  background:var(--dark);padding:14px 22px;
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px;
 }
-.days-num{font-size:26px;font-weight:900;line-height:1;}
-.days-label{font-size:10px;color:var(--muted);letter-spacing:1px;}
+.rb-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-right:4px;}
+.rb-city{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:7px;padding:4px 10px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;}
+.rb-arr{color:var(--gold);font-size:13px;font-weight:900;}
+.rb-time{font-size:10px;color:rgba(255,255,255,.35);white-space:nowrap;}
 
-/* ── SECTION WRAPPER ── */
-.section-wrap{background:var(--white);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;margin:24px 20px;}
-@media(max-width:600px){.section-wrap{margin:16px 12px;}}
-
-/* ── CITY GRID inside module ── */
-.city-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border);}
-.city-item{background:var(--white);padding:22px 24px;}
-.city-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;}
-.city-emoji{font-size:30px;flex-shrink:0;margin-top:2px;}
-.city-name{font-size:17px;font-weight:900;color:var(--dark);}
-.city-en{font-size:11px;color:var(--muted);font-weight:500;margin-top:1px;}
-.city-badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;}
-.badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;}
-.b-history{background:#fef3c7;color:#92400e;}
-.b-art{background:#eff6ff;color:#1e40af;}
-.b-nature{background:#f0fdf4;color:#15803d;}
-.b-religion{background:#fdf4ff;color:#7e22ce;}
-.b-food{background:#fff7ed;color:#c2410c;}
-.b-sea{background:#ecfeff;color:#0e7490;}
-.b-romance{background:#fdf2f8;color:#9d174d;}
-.b-ancient{background:#fef9ee;color:#b45309;}
-.city-desc{font-size:13px;color:#444;line-height:1.65;margin-bottom:10px;}
-.must-see{margin-top:6px;}
-.must-title{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
-.must-list{list-style:none;}
-.must-list li{font-size:12px;color:#555;padding:3px 0;display:flex;align-items:flex-start;gap:6px;}
-.must-list li::before{content:'▸';color:var(--gold);flex-shrink:0;margin-top:1px;}
-
-/* ── ROUTE FLOW ── */
-.route-flow-block{padding:22px 24px;background:var(--dark);color:#fff;}
-.flow-title{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.5;margin-bottom:14px;}
-.flow-chain{display:flex;align-items:center;flex-wrap:wrap;gap:6px;}
-.flow-city{
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
-  border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700;white-space:nowrap;
+/* DAY TIMELINE */
+.days-wrap{padding:0;}
+.day-row{
+  display:flex;gap:0;border-bottom:1px solid var(--border);
+  transition:background .15s;
 }
-.flow-arrow{color:var(--gold);font-weight:900;font-size:14px;}
-.flow-time{font-size:10px;opacity:.45;white-space:nowrap;}
+.day-row:last-child{border-bottom:none;}
+.day-row:hover{background:#fafaf8;}
+.day-left{
+  width:72px;flex-shrink:0;padding:18px 14px;
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  background:#fafaf8;
+}
+.day-num{font-size:18px;font-weight:900;color:var(--dark);}
+.day-sub{font-size:9px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-top:1px;}
+.day-dot{width:8px;height:8px;border-radius:50%;margin-top:8px;}
+.day-right{flex:1;padding:16px 18px;}
+.day-city-line{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+.day-city{font-size:15px;font-weight:900;color:var(--dark);}
+.day-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.dtag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;}
+.dtag-h{background:#fef3c7;color:#92400e;}
+.dtag-n{background:#f0fdf4;color:#15803d;}
+.dtag-r{background:#fdf4ff;color:#7e22ce;}
+.dtag-s{background:#ecfeff;color:#0e7490;}
+.dtag-f{background:#fff7ed;color:#c2410c;}
+.dtag-t{background:#eff6ff;color:#1e40af;}
 
-/* ── TRANSPORT STRIP ── */
-.transport-strip{
-  padding:14px 24px;background:#f8f7f4;border-top:1px solid var(--border);
+.day-schedule{margin-bottom:10px;}
+.sched-item{display:flex;gap:8px;padding:3px 0;font-size:13px;align-items:flex-start;}
+.sched-time{font-size:11px;color:var(--muted);white-space:nowrap;margin-top:2px;min-width:36px;}
+.sched-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:6px;flex-shrink:0;}
+.sched-text{color:#333;line-height:1.5;}
+.sched-text b{color:var(--dark);}
+
+.day-info-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);}
+.info-block{display:flex;align-items:flex-start;gap:6px;flex:1;min-width:140px;}
+.info-icon{font-size:14px;flex-shrink:0;margin-top:1px;}
+.info-content{}
+.info-title{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;}
+.info-text{font-size:12px;color:#444;line-height:1.5;}
+.info-text a{color:var(--green);text-decoration:none;}
+.info-text b{color:var(--dark);}
+
+/* TRANSPORT SUMMARY */
+.trans-summary{
+  background:#f0fdf4;border-top:1px solid #bbf7d0;
+  padding:14px 22px;
   display:flex;gap:16px;flex-wrap:wrap;
 }
-.tp-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
-.tp-icon{font-size:15px;}
+.ts-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#166534;}
+.ts-icon{font-size:14px;}
 
-/* ── DAY PLAN ── */
-.day-plan{padding:20px 24px;border-top:1px solid var(--border);}
-.day-plan-title{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
-.day-row{display:flex;gap:14px;margin-bottom:12px;position:relative;}
-.day-row:not(:last-child)::after{
-  content:'';position:absolute;left:17px;top:34px;
-  width:2px;height:calc(100% - 10px);
-  background:linear-gradient(to bottom,var(--green),#ddd);
-}
-.day-dot{
-  width:34px;height:34px;border-radius:50%;
-  background:var(--green);color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  font-size:10px;font-weight:900;flex-shrink:0;z-index:1;
-}
-.day-info{flex:1;padding-top:6px;}
-.day-place{font-size:14px;font-weight:800;color:var(--dark);}
-.day-note{font-size:12px;color:var(--muted);margin-top:2px;}
-
-/* ── TIPS BAR ── */
-.tips-bar{
-  background:linear-gradient(135deg,#1a3a2a,#0d2515);
-  padding:28px 28px 24px;color:#fff;
-}
-.tips-bar-title{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.5;margin-bottom:18px;}
-.tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
-.tip{background:rgba(255,255,255,.08);border-radius:12px;padding:14px 16px;}
+/* TIPS */
+.tips-wrap{margin:20px 16px 30px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.tips-head{background:var(--dark);color:#fff;padding:18px 22px;}
+.tips-head h3{font-size:14px;font-weight:800;letter-spacing:1px;opacity:.7;}
+.tips-grid{background:var(--white);display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--border);}
+.tip-item{background:var(--white);padding:16px 18px;}
 .tip-icon{font-size:20px;margin-bottom:6px;}
 .tip-t{font-size:13px;font-weight:800;margin-bottom:4px;}
-.tip-d{font-size:12px;opacity:.65;line-height:1.5;}
+.tip-d{font-size:12px;color:var(--muted);line-height:1.6;}
 
-/* ── FULL MAP OVERVIEW ── */
-.overview-block{
-  background:var(--dark);color:#fff;
-  padding:28px;margin:24px 20px;border-radius:20px;
-  box-shadow:var(--shadow);
+footer{background:var(--dark);color:rgba(255,255,255,.3);text-align:center;padding:24px;font-size:11px;}
+footer b{color:var(--gold);}
+
+@media(max-width:480px){
+  .day-left{width:56px;padding:14px 8px;}
+  .day-right{padding:12px 14px;}
+  .day-num{font-size:15px;}
 }
-.overview-title{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.45;margin-bottom:20px;}
-.overview-modules{display:flex;flex-direction:column;gap:0;}
-.ov-module{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06);}
-.ov-module:last-child{border-bottom:none;}
-.ov-dot{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;}
-.ov-info{flex:1;}
-.ov-name{font-size:14px;font-weight:800;}
-.ov-cities{font-size:12px;opacity:.55;margin-top:2px;}
-.ov-days{font-size:22px;font-weight:900;color:var(--gold);align-self:center;}
-
-/* ── SEPARATOR ── */
-.sep{display:flex;align-items:center;gap:12px;padding:10px 28px;color:#fff;font-size:12px;font-weight:700;opacity:.6;letter-spacing:1px;}
-.sep-line{flex:1;height:1px;background:rgba(255,255,255,.15);}
-.sep-arrow{font-size:18px;color:var(--gold);}
-
-footer{background:var(--dark);color:rgba(255,255,255,.35);text-align:center;padding:24px 20px;font-size:12px;}
-footer span{color:var(--gold);}
 </style>
 </head>
 <body>
 
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-map"></div>
+  <div class="hero-deco"></div>
   <div class="hero-flag">🇮🇹</div>
-  <h1>意大利深度旅行<br>北 → 南 动线全攻略</h1>
-  <p class="hero-sub">5大板块 · 15座城市 · 从阿尔卑斯山脚到西西里岛</p>
+  <h1>意大利 18 天深度游<br>南 → 北 完整行程规划</h1>
+  <p class="hero-sub">西西里岛出发 · 每日行程 + 住宿 + 交通 全覆盖</p>
   <div class="hero-stats">
-    <div class="stat"><div class="stat-num">5</div><div class="stat-label">区域板块</div></div>
-    <div class="stat"><div class="stat-num">15</div><div class="stat-label">精选城市</div></div>
-    <div class="stat"><div class="stat-num">18</div><div class="stat-label">建议天数</div></div>
-    <div class="stat"><div class="stat-num">N→S</div><div class="stat-label">动线方向</div></div>
+    <div class="stat"><div class="stat-n">18</div><div class="stat-l">天数</div></div>
+    <div class="stat"><div class="stat-n">15</div><div class="stat-l">城市</div></div>
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">板块</div></div>
+    <div class="stat"><div class="stat-n">S→N</div><div class="stat-l">南→北动线</div></div>
   </div>
 </div>
 
 <!-- NAV -->
-<div class="nav-strip">
-  <a class="nav-pill active" href="#overview">总览</a>
-  <a class="nav-pill" href="#mod1">① 北部湖区&米兰</a>
-  <a class="nav-pill" href="#mod2">② 水城&海岸</a>
-  <a class="nav-pill" href="#mod3">③ 托斯卡纳</a>
-  <a class="nav-pill" href="#mod4">④ 罗马&南部</a>
-  <a class="nav-pill" href="#mod5">⑤ 西西里</a>
-  <a class="nav-pill" href="#tips">贴士</a>
+<div class="sticky-nav">
+  <a class="nav-item on" href="#seg1">① 西西里</a>
+  <a class="nav-item" href="#seg2">② 南意</a>
+  <a class="nav-item" href="#seg3">③ 罗马</a>
+  <a class="nav-item" href="#seg4">④ 托斯卡纳</a>
+  <a class="nav-item" href="#seg5">⑤ 北部</a>
+  <a class="nav-item" href="#tips">贴士</a>
 </div>
 
 <!-- OVERVIEW -->
-<div class="overview-block" id="overview">
-  <div class="overview-title">📍 全程动线总览</div>
-  <div class="overview-modules">
-    <div class="ov-module">
-      <div class="ov-dot" style="background:#1d4ed8;">①</div>
-      <div class="ov-info">
-        <div class="ov-name">🏔️ 北部湖区 · 米兰</div>
-        <div class="ov-cities">米兰 · 科莫湖</div>
+<div class="overview">
+  <div class="ov-seg"><div class="ov-icon">🌴</div><div class="ov-name">西西里岛</div><div class="ov-cities">卡塔尼亚·阿格里真托·巴勒莫·切法卢</div><div class="ov-days">D1-4</div></div>
+  <div class="ov-seg"><div class="ov-icon">☀️</div><div class="ov-name">南意精华</div><div class="ov-cities">那不勒斯·庞贝·卡普里·阿马尔菲·马泰拉</div><div class="ov-days">D5-10</div></div>
+  <div class="ov-seg"><div class="ov-icon">🏛️</div><div class="ov-name">永恒之城</div><div class="ov-cities">罗马·梵蒂冈</div><div class="ov-days">D11-13</div></div>
+  <div class="ov-seg"><div class="ov-icon">🌿</div><div class="ov-name">托斯卡纳</div><div class="ov-cities">佛罗伦萨·锡耶纳·比萨</div><div class="ov-days">D14-16</div></div>
+  <div class="ov-seg"><div class="ov-icon">🏔️</div><div class="ov-name">北意精华</div><div class="ov-cities">威尼斯·五渔村·科莫湖·米兰</div><div class="ov-days">D17-18+</div></div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     SEG 1：西西里岛  D1-D4
+═══════════════════════════════════ -->
+<div class="mod" id="seg1">
+  <div class="mod-head">
+    <div class="mod-top">
+      <div class="mod-num" style="background:linear-gradient(135deg,#7e22ce,#a855f7);">①</div>
+      <div class="mod-info">
+        <div class="mod-label">Segment 01 · Day 1–4</div>
+        <div class="mod-title">🌴 西西里岛</div>
+        <div class="mod-sub">古希腊神庙 · 阿拉伯诺曼建筑 · 金色海滩 · 入境首站</div>
       </div>
-      <div class="ov-days">2d</div>
     </div>
-    <div class="ov-module">
-      <div class="ov-dot" style="background:#0e7490;">②</div>
-      <div class="ov-info">
-        <div class="ov-name">💦 水城 · 利古里亚海岸</div>
-        <div class="ov-cities">威尼斯 · 五渔村</div>
+    <div class="mod-meta">
+      <span class="meta-chip">✈️ 卡塔尼亚入境</span>
+      <span class="meta-chip">🚗 岛内建议租车</span>
+      <span class="meta-chip">4天</span>
+    </div>
+  </div>
+
+  <div class="route-bar">
+    <span class="rb-label">动线</span>
+    <span class="rb-city">✈️ 卡塔尼亚</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">🏺 阿格里真托</span><span class="rb-time">2.5h车</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">⛪ 巴勒莫</span><span class="rb-time">2h车</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">🏖️ 切法卢</span><span class="rb-time">1h车</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">✈️/🚢 离开西西里</span>
+  </div>
+
+  <div class="days-wrap">
+    <!-- D1 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D1</div>
+        <div class="day-sub">西西里</div>
+        <div class="day-dot" style="background:#a855f7;"></div>
       </div>
-      <div class="ov-days">3d</div>
-    </div>
-    <div class="ov-module">
-      <div class="ov-dot" style="background:#b45309;">③</div>
-      <div class="ov-info">
-        <div class="ov-name">🌿 托斯卡纳 · 中部文艺</div>
-        <div class="ov-cities">佛罗伦萨 · 锡耶纳 · 比萨</div>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">✈️ 入境 → 卡塔尼亚 → 阿格里真托</span>
+          <span class="dtag dtag-h">古希腊遗址</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">全天</span><div class="sched-dot"></div><div class="sched-text">抵达卡塔尼亚机场，取车，沿A19高速驶往阿格里真托（约2.5h）</div></div>
+          <div class="sched-item"><span class="sched-time">傍晚</span><div class="sched-dot"></div><div class="sched-text"><b>神殿之谷日落场</b>——和谐神庙 + 赫拉神庙，金光打在廊柱上，强烈建议买傍晚票</div></div>
+          <div class="sched-item"><span class="sched-time">夜间</span><div class="sched-dot"></div><div class="sched-text">神殿之谷夜间灯光版（21:00后开放，另购票，值得）</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text"><b>住阿格里真托城区</b>，推荐 Villa Athena（神殿景观房，稀缺）或 Colleverde Park Hotel</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🚗</div>
+            <div class="info-content">
+              <div class="info-title">交通</div>
+              <div class="info-text">卡塔尼亚机场取车，全程自驾；停车场在神殿入口外，步行进入</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="ov-days">3d</div>
     </div>
-    <div class="ov-module">
-      <div class="ov-dot" style="background:#ce2b37;">④</div>
-      <div class="ov-info">
-        <div class="ov-name">🏛️ 永恒之城 · 南意精华</div>
-        <div class="ov-cities">罗马 · 那不勒斯 · 庞贝 · 阿马尔菲 · 卡普里 · 马泰拉</div>
+
+    <!-- D2 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D2</div>
+        <div class="day-sub">西西里</div>
+        <div class="day-dot" style="background:#a855f7;"></div>
       </div>
-      <div class="ov-days">7d</div>
-    </div>
-    <div class="ov-module">
-      <div class="ov-dot" style="background:#7e22ce;">⑤</div>
-      <div class="ov-info">
-        <div class="ov-name">🌴 西西里岛</div>
-        <div class="ov-cities">巴勒莫 · 切法卢 · 阿格里真托</div>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">🏺 阿格里真托 → 巴勒莫</span>
+          <span class="dtag dtag-r">宗教建筑</span>
+          <span class="dtag dtag-f">街头美食</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text"><b>神殿之谷全览</b>——宙斯神庙遗址 + 考古博物馆（庞贝文物精华之外最重要的古希腊馆）</div></div>
+          <div class="sched-item"><span class="sched-time">午后</span><div class="sched-dot"></div><div class="sched-text">驾车前往巴勒莫（约2h），入住酒店</div></div>
+          <div class="sched-item"><span class="sched-time">傍晚</span><div class="sched-dot"></div><div class="sched-text"><b>巴拉罗市场</b>（Mercato di Ballarò）——全意最震撼的街头集市，晚餐就在摊位解决</div></div>
+          <div class="sched-item"><span class="sched-time">夜间</span><div class="sched-dot"></div><div class="sched-text">四角广场（Quattro Canti）夜景漫步</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text"><b>住巴勒莫老城区</b>，推荐 Palazzo Brunaccini 或 Hotel Ambasciatori，步行即达各景点</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🚗</div>
+            <div class="info-content">
+              <div class="info-title">交通</div>
+              <div class="info-text">阿格里真托→巴勒莫 SS121公路约2h；巴勒莫老城停车不便，建议停郊区换步行</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="ov-days">3d</div>
     </div>
+
+    <!-- D3 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D3</div>
+        <div class="day-sub">西西里</div>
+        <div class="day-dot" style="background:#a855f7;"></div>
+      </div>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">⛪ 巴勒莫 全天</span>
+          <span class="dtag dtag-r">宗教建筑</span>
+          <span class="dtag dtag-h">多元文明</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text"><b>卡佩拉帕拉提纳礼拜堂</b>——拜占庭-诺曼金色马赛克，全西西里最不可错过的室内空间，需提前预约</div></div>
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text"><b>巴勒莫大教堂</b>——外立面融合阿拉伯+诺曼+巴洛克三种风格，屋顶可登顶俯瞰</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text">马西莫剧院（全欧第三大歌剧院） · 普雷托利亚喷泉广场</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text">卡普奇尼骷髅地窖（Catacombe dei Cappuccini）——8000具木乃伊，猎奇必去</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text">续住巴勒莫老城，同上</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🍽️</div>
+            <div class="info-content">
+              <div class="info-title">必吃</div>
+              <div class="info-text">炸饭团 Arancini · 牛肚包 Pani ca Meusa · Cannolo 奶油卷 · 在市场买即食</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D4 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D4</div>
+        <div class="day-sub">西西里</div>
+        <div class="day-dot" style="background:#a855f7;"></div>
+      </div>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">🏖️ 切法卢 → 离开西西里</span>
+          <span class="dtag dtag-s">海滩</span>
+          <span class="dtag dtag-r">诺曼建筑</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text">驾车去切法卢（1h），<b>诺曼大教堂</b>内部马赛克镶嵌画 · 金色沙滩游泳</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text">攀登 La Rocca 岩石山顶（1h徒步），俯瞰全镇+地中海</div></div>
+          <div class="sched-item"><span class="sched-time">晚上</span><div class="sched-dot"></div><div class="sched-text">还车，搭乘夜渡轮前往那不勒斯（巴勒莫出发，约10.5h，次日早晨抵达）</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🚢</div>
+            <div class="info-content">
+              <div class="info-title">离岛交通</div>
+              <div class="info-text"><b>推荐：夜渡轮</b> 巴勒莫→那不勒斯，GNV/Tirrenia运营，约10.5h，订卧铺舱，省一晚酒店钱</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">✈️</div>
+            <div class="info-content">
+              <div class="info-title">备选</div>
+              <div class="info-text">巴勒莫/卡塔尼亚→那不勒斯 廉航约1h，Ryanair/Vueling，可提前数周购</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trans-summary">
+    <div class="ts-item"><span class="ts-icon">🚗</span>岛内全程自驾，卡塔尼亚机场取车，巴勒莫港口还车</div>
+    <div class="ts-item"><span class="ts-icon">🚢</span>夜渡轮离岛：巴勒莫→那不勒斯（省酒店一晚）</div>
   </div>
 </div>
 
 
-<!-- ══════════════════════════════════════════
-     MODULE 1：北部湖区 & 米兰
-═══════════════════════════════════════════ -->
-<div class="section-wrap" id="mod1">
-  <div class="module-header" style="background:linear-gradient(135deg,#1e3a8a08,#fff);">
-    <div class="module-index" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);">①</div>
-    <div class="module-meta">
-      <div class="module-label">Module 01 · 北部</div>
-      <div class="module-title">🏔️ 北部湖区 · 米兰</div>
-      <div class="module-tagline">时尚艺术之都 + 阿尔卑斯山脚湖光山色，入境首选</div>
+<!-- ═══════════════════════════════════
+     SEG 2：南意精华  D5-D10
+═══════════════════════════════════ -->
+<div class="mod" id="seg2">
+  <div class="mod-head">
+    <div class="mod-top">
+      <div class="mod-num" style="background:linear-gradient(135deg,#ce2b37,#f87171);">②</div>
+      <div class="mod-info">
+        <div class="mod-label">Segment 02 · Day 5–10</div>
+        <div class="mod-title">☀️ 南意精华</div>
+        <div class="mod-sub">那不勒斯 · 庞贝 · 卡普里岛 · 阿马尔菲海岸 · 马泰拉</div>
+      </div>
     </div>
-    <div class="module-days"><div class="days-num">2</div><div class="days-label">天</div></div>
-  </div>
-
-  <!-- Route Flow -->
-  <div class="route-flow-block">
-    <div class="flow-title">动线</div>
-    <div class="flow-chain">
-      <span class="flow-city">✈️ 米兰 MXP入境</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">🏔️ 科莫湖</span>
-      <span class="flow-time">（米兰出发 1h）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">🚄 转往威尼斯</span>
-      <span class="flow-time">（高铁 2.5h）</span>
+    <div class="mod-meta">
+      <span class="meta-chip">🚢 渡轮抵达那不勒斯</span>
+      <span class="meta-chip">🏨 那不勒斯/索伦托为基地</span>
+      <span class="meta-chip">6天</span>
     </div>
   </div>
 
-  <!-- Cities -->
-  <div class="city-grid">
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">👔</div>
-        <div><div class="city-name">米兰</div><div class="city-en">Milano</div></div>
-      </div>
-      <div class="city-badges">
-        <span class="badge b-art">文艺复兴</span>
-        <span class="badge b-food">购物时尚</span>
-        <span class="badge b-religion">宗教建筑</span>
-      </div>
-      <p class="city-desc">意大利时尚与商业之都，同时拥有达芬奇《最后的晚餐》真迹和全欧最壮丽的哥特式大教堂之一。现代与古典在此高密度并存。</p>
-      <div class="must-see">
-        <div class="must-title">必游</div>
-        <ul class="must-list">
-          <li>《最后的晚餐》— 需提前3个月预约，每批仅15人</li>
-          <li>米兰大教堂 + 屋顶平台（135根尖塔360°视野）</li>
-          <li>布雷拉画廊 · 斯卡拉歌剧院 · 艾曼纽二世拱廊</li>
-          <li>蒙特拿破仑大街（欧洲顶奢购物街）</li>
-        </ul>
-      </div>
-    </div>
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">⛵</div>
-        <div><div class="city-name">科莫湖</div><div class="city-en">Lago di Como</div></div>
-      </div>
-      <div class="city-badges">
-        <span class="badge b-nature">湖景山色</span>
-        <span class="badge b-romance">贵族度假</span>
-      </div>
-      <p class="city-desc">阿尔卑斯山脚下的梦幻湖区，乔治·克鲁尼的私人庄园就在湖边。欧洲历代贵族度假胜地，山水倒影如画，节奏极慢。</p>
-      <div class="must-see">
-        <div class="must-title">必游</div>
-        <ul class="must-list">
-          <li>科莫渡轮串联贝拉焦·特雷梅佐湖边小镇</li>
-          <li>科莫缆车登布鲁纳特山（俯瞰全湖）</li>
-          <li>Villa del Balbianello 花园（007取景地）</li>
-        </ul>
-      </div>
-    </div>
+  <div class="route-bar">
+    <span class="rb-label">动线</span>
+    <span class="rb-city">🚢 那不勒斯</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">🌋 庞贝</span><span class="rb-time">30min火车</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">💎 卡普里岛</span><span class="rb-time">快船40min</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">🌊 阿马尔菲</span><span class="rb-time">巴士/渡轮</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">🪨 马泰拉</span><span class="rb-time">租车3h</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">🚄 转罗马</span>
   </div>
 
-  <div class="transport-strip">
-    <div class="tp-item"><span class="tp-icon">🚄</span>米兰↔威尼斯 高铁2.5h</div>
-    <div class="tp-item"><span class="tp-icon">🚂</span>米兰↔科莫 火车50min</div>
-    <div class="tp-item"><span class="tp-icon">⛴️</span>科莫湖内渡轮串联各镇</div>
-  </div>
-</div>
-
-
-<!-- ══════════════════════════════════════════
-     MODULE 2：水城 & 利古里亚海岸
-═══════════════════════════════════════════ -->
-<div class="section-wrap" id="mod2">
-  <div class="module-header" style="background:linear-gradient(135deg,#0e749008,#fff);">
-    <div class="module-index" style="background:linear-gradient(135deg,#0e7490,#06b6d4);">②</div>
-    <div class="module-meta">
-      <div class="module-label">Module 02 · 北部</div>
-      <div class="module-title">💦 水城 · 利古里亚海岸</div>
-      <div class="module-tagline">全球唯一水上城市 + ins封面彩色悬崖村，北意最治愈板块</div>
-    </div>
-    <div class="module-days"><div class="days-num">3</div><div class="days-label">天</div></div>
-  </div>
-
-  <div class="route-flow-block">
-    <div class="flow-title">动线</div>
-    <div class="flow-chain">
-      <span class="flow-city">💦 威尼斯</span>
-      <span class="flow-time">（2天）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">🚄 高铁经比萨</span>
-      <span class="flow-time">（3h）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">🌈 五渔村</span>
-      <span class="flow-time">（拉斯佩齐亚出发 10min）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">🚄 转往佛罗伦萨</span>
-      <span class="flow-time">（2h）</span>
-    </div>
-  </div>
-
-  <div class="city-grid">
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">🚣</div>
-        <div><div class="city-name">威尼斯</div><div class="city-en">Venezia</div></div>
+  <div class="days-wrap">
+    <!-- D5 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D5</div>
+        <div class="day-sub">南意</div>
+        <div class="day-dot" style="background:#ef4444;"></div>
       </div>
-      <div class="city-badges">
-        <span class="badge b-romance">水城浪漫</span>
-        <span class="badge b-history">人文历史</span>
-        <span class="badge b-art">艺术</span>
-      </div>
-      <p class="city-desc">世界唯一建在水上的城市，由117座小岛、400座桥梁构成。正以每年1-2mm的速度缓慢沉降——越早去越好。早晨6点的威尼斯安静如梦。</p>
-      <div class="must-see">
-        <div class="must-title">必游</div>
-        <ul class="must-list">
-          <li>大运河贡多拉 + 叹息桥（傍晚最美）</li>
-          <li>圣马可广场 · 总督府 · 钟楼登顶</li>
-          <li>布拉诺彩色岛 + 穆拉诺玻璃岛（水上巴士1h）</li>
-          <li>里亚托市场（每天清晨，最真实的威尼斯）</li>
-        </ul>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">🍕 那不勒斯 + 🌋 庞贝</span>
+          <span class="dtag dtag-f">美食</span>
+          <span class="dtag dtag-h">考古遗址</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">清晨</span><div class="sched-dot"></div><div class="sched-text">渡轮抵达那不勒斯，寄存行李，直奔<b>庞贝</b>（环维苏威线火车，Circumvesuviana，30min）</div></div>
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text"><b>庞贝古城</b>——浴场·剧场·面包店·遗体模型展，建议请导游（3-4h）</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text">返回那不勒斯，<b>国立考古博物馆</b>（庞贝出土文物精华，2h）</div></div>
+          <div class="sched-item"><span class="sched-time">傍晚</span><div class="sched-dot"></div><div class="sched-text"><b>L'Antica Pizzeria da Michele</b> 排队吃披萨（仅2种选择，玛格丽特或水手）</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text"><b>住那不勒斯</b>推荐 Costantinopoli 104 / Hotel Il Convento（老城内，步行到处走）</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🚂</div>
+            <div class="info-content">
+              <div class="info-title">交通</div>
+              <div class="info-text">那不勒斯城区地铁+步行；庞贝坐环维苏威火车，约30min，单程€2.8</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">🏠</div>
-        <div><div class="city-name">五渔村</div><div class="city-en">Cinque Terre</div></div>
+
+    <!-- D6 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D6</div>
+        <div class="day-sub">南意</div>
+        <div class="day-dot" style="background:#ef4444;"></div>
       </div>
-      <div class="city-badges">
-        <span class="badge b-sea">自然海景</span>
-        <span class="badge b-nature">徒步天堂</span>
-        <span class="badge b-romance">绝美风光</span>
-      </div>
-      <p class="city-desc">五个彩色渔村挂在利古里亚海的悬崖上，UNESCO世界遗产。每一个村子都像从明信片里走出来，徒步海岸线是全意大利最美步道之一。</p>
-      <div class="must-see">
-        <div class="must-title">必游</div>
-        <ul class="must-list">
-          <li>海岸蓝色步道（Sentiero Azzurro，部分需门票）</li>
-          <li>韦尔纳扎（最上镜，小港湾+城堡俯瞰）</li>
-          <li>马纳罗拉（日落拍照圣地）</li>
-          <li>当地白葡萄酒 Sciacchetrà + 炸鱼</li>
-        </ul>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">💎 卡普里岛</span>
+          <span class="dtag dtag-s">蓝洞</span>
+          <span class="dtag dtag-n">自然奇观</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">07:30</span><div class="sched-dot"></div><div class="sched-text">那不勒斯 Molo Beverello 港口乘快船赴卡普里（40min，€22），早去抢蓝洞最佳时段</div></div>
+          <div class="sched-item"><span class="sched-time">09:00</span><div class="sched-dot"></div><div class="sched-text"><b>蓝洞 Grotta Azzurra</b>——在洞外换乘小划船进入，光线折射出梦幻蓝，停留约5分钟</div></div>
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text"><b>缆车</b>上卡普里镇，Piazzetta广场喝咖啡，精品店逛逛</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text"><b>阿纳卡普里</b>——索拉罗山缆椅（单人，山顶360°俯瞰全岛+那不勒斯湾）</div></div>
+          <div class="sched-item"><span class="sched-time">傍晚</span><div class="sched-dot"></div><div class="sched-text">返回船，直接前往<b>索伦托</b>（快船25min）入住，次日以索伦托为阿马尔菲基地</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text"><b>住索伦托</b>（比卡普里岛经济得多），推荐 Hotel Antiche Mura / Grand Hotel Excelsior Vittoria（悬崖景观，高端）</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">⚠️</div>
+            <div class="info-content">
+              <div class="info-title">蓝洞注意</div>
+              <div class="info-text">受潮汐影响，大浪时关闭（约30%概率）。早上8-10点光线最好，旺季排队1-2h</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="transport-strip">
-    <div class="tp-item"><span class="tp-icon">🚂</span>五渔村各村间区间火车（10min/班）</div>
-    <div class="tp-item"><span class="tp-icon">⛴️</span>渡轮串联5村（旺季推荐）</div>
-    <div class="tp-item"><span class="tp-icon">⚠️</span>五渔村不建议携大行李，住宿提前2个月订</div>
-  </div>
-</div>
-
-
-<!-- ══════════════════════════════════════════
-     MODULE 3：托斯卡纳
-═══════════════════════════════════════════ -->
-<div class="section-wrap" id="mod3">
-  <div class="module-header" style="background:linear-gradient(135deg,#b4530908,#fff);">
-    <div class="module-index" style="background:linear-gradient(135deg,#b45309,#f59e0b);">③</div>
-    <div class="module-meta">
-      <div class="module-label">Module 03 · 中北部</div>
-      <div class="module-title">🌿 托斯卡纳 · 中部文艺</div>
-      <div class="module-tagline">文艺复兴摇篮 + 中世纪古城 + 奇迹广场，意大利人文密度最高地带</div>
-    </div>
-    <div class="module-days"><div class="days-num">3</div><div class="days-label">天</div></div>
-  </div>
-
-  <div class="route-flow-block">
-    <div class="flow-title">动线</div>
-    <div class="flow-chain">
-      <span class="flow-city">🎨 佛罗伦萨</span>
-      <span class="flow-time">（2天，主基地）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">🚌 锡耶纳</span>
-      <span class="flow-time">（巴士1.5h，可一日游）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">🚄 比萨</span>
-      <span class="flow-time">（高铁1h，半天足够）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">🚄 转往罗马</span>
-      <span class="flow-time">（高铁1.5h）</span>
-    </div>
-  </div>
-
-  <div class="city-grid">
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">🌸</div>
-        <div><div class="city-name">佛罗伦萨</div><div class="city-en">Firenze</div></div>
+    <!-- D7 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D7</div>
+        <div class="day-sub">南意</div>
+        <div class="day-dot" style="background:#ef4444;"></div>
       </div>
-      <div class="city-badges">
-        <span class="badge b-art">文艺复兴核心</span>
-        <span class="badge b-history">人文历史</span>
-        <span class="badge b-religion">宗教建筑</span>
-      </div>
-      <p class="city-desc">波提切利、达芬奇、米开朗基罗的故乡，文艺复兴在这里诞生又在这里达到顶峰。艺术宝藏密度全欧第一，整座城市本身就是博物馆。</p>
-      <div class="must-see">
-        <div class="must-title">必游</div>
-        <ul class="must-list">
-          <li>乌菲兹美术馆（维纳斯的诞生·春·圣母子，提前预约）</li>
-          <li>圣母百花大教堂 + 布鲁内莱斯基穹顶登顶</li>
-          <li>米开朗基罗广场（黄昏时分俯瞰全城）</li>
-          <li>老桥（Ponte Vecchio）·学院美术馆（大卫原作）</li>
-        </ul>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">🌊 阿马尔菲海岸</span>
+          <span class="dtag dtag-s">绝美海岸</span>
+          <span class="dtag dtag-n">自然景观</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text">索伦托出发，SITA巴士沿悬崖公路至<b>波西塔诺</b>（40min）——最上镜的粉彩悬崖小镇</div></div>
+          <div class="sched-item"><span class="sched-time">中午</span><div class="sched-dot"></div><div class="sched-text">在波西塔诺吃海鲜午餐，海滩晒太阳</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text">渡轮至<b>阿马尔菲镇</b>（20min），圣安德烈大教堂·造纸博物馆·柠檬利口酒店</div></div>
+          <div class="sched-item"><span class="sched-time">傍晚</span><div class="sched-dot"></div><div class="sched-text">公共巴士上<b>拉维洛</b>（30min），俯瞰海岸最美角度，Villa Rufolo 花园音乐台</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text">续住索伦托；或升级住<b>波西塔诺</b>（贵但值，Hotel Poseidon / Le Sirenuse）</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🚌</div>
+            <div class="info-content">
+              <div class="info-title">交通重要提示</div>
+              <div class="info-text"><b>绝对不要自驾！</b>山路极窄只能单行，SITA巴士+渡轮组合最优，建议早出发避开旺季堵车</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">🐴</div>
-        <div><div class="city-name">锡耶纳</div><div class="city-en">Siena</div></div>
+
+    <!-- D8 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D8</div>
+        <div class="day-sub">南意</div>
+        <div class="day-dot" style="background:#ef4444;"></div>
       </div>
-      <div class="city-badges">
-        <span class="badge b-history">中世纪古城</span>
-        <span class="badge b-art">艺术</span>
-      </div>
-      <p class="city-desc">与佛罗伦萨并列托斯卡纳双雄。中世纪城墙完整保存，扇形田野广场被誉为世界最美广场。每年7、8月赛马节（Palio）是意大利最震撼的传统活动。</p>
-      <div class="must-see">
-        <div class="must-title">必游</div>
-        <ul class="must-list">
-          <li>田野广场（Piazza del Campo，坐在广场喝咖啡）</li>
-          <li>锡耶纳大教堂（黑白大理石外立面）</li>
-          <li>曼加塔楼登顶俯瞰（330级台阶）</li>
-        </ul>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">🪨 马泰拉</span>
+          <span class="dtag dtag-h">史前石城</span>
+          <span class="dtag dtag-h">007取景地</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text">索伦托→那不勒斯取租车，沿A3/SS407驾车前往马泰拉（约3-3.5h）</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text"><b>萨西石窟区</b>（UNESCO）——Sasso Barisano + Sasso Caveoso，迷宫般的石头街巷</div></div>
+          <div class="sched-item"><span class="sched-time">傍晚</span><div class="sched-dot"></div><div class="sched-text"><b>对岸观景台</b>（Belvedere di Murgia Timone）——俯瞰全城最佳角度，日落时如绝画</div></div>
+          <div class="sched-item"><span class="sched-time">夜晚</span><div class="sched-dot"></div><div class="sched-text">石城夜间打光，从观景台看灯火辉煌版马泰拉，与007场景重合度极高</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text"><b>强烈推荐住洞穴酒店</b>——Sextantio Le Grotte della Civita / Palazzo Gattini，在9000年历史的石窟里睡觉，体验感极强</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🚗</div>
+            <div class="info-content">
+              <div class="info-title">交通</div>
+              <div class="info-text">马泰拉公共交通极差，必须租车；旧城区停车场在边缘，步行进入</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">🗼</div>
-        <div><div class="city-name">比萨</div><div class="city-en">Pisa</div></div>
+
+    <!-- D9 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D9</div>
+        <div class="day-sub">南意</div>
+        <div class="day-dot" style="background:#ef4444;"></div>
       </div>
-      <div class="city-badges">
-        <span class="badge b-history">世界遗产</span>
-        <span class="badge b-religion">宗教建筑</span>
-      </div>
-      <p class="city-desc">斜塔是全球最知名的建筑意外之一，但整个奇迹广场才是精华——大教堂、洗礼堂、斜塔三件套共同列入UNESCO，半天足够打卡。</p>
-      <div class="must-see">
-        <div class="must-title">必游</div>
-        <ul class="must-list">
-          <li>奇迹广场三件套（斜塔 + 大教堂 + 洗礼堂）</li>
-          <li>斜塔登顶（需预约，294级台阶，脚踩倾斜感奇特）</li>
-        </ul>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">🪨 马泰拉 → 转往罗马</span>
+          <span class="dtag dtag-h">岩石教堂</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text"><b>岩石教堂</b>（Santa Maria de Idris · San Pietro Caveoso）——凿入岩壁的古老教堂，内有拜占庭壁画</div></div>
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text">马泰拉国立博物馆（Museo Nazionale Ridola）——史前陶器与工具</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text">驾车至萨勒诺或那不勒斯还车，搭高铁前往罗马（约1.5-2h）</div></div>
+          <div class="sched-item"><span class="sched-time">傍晚</span><div class="sched-dot"></div><div class="sched-text">抵达罗马，入住，晚餐特雷维许愿池附近漫步</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text"><b>住罗马</b>，推荐在梵蒂冈附近或历史中心，方便次日早进梵蒂冈</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🚄</div>
+            <div class="info-content">
+              <div class="info-title">交通</div>
+              <div class="info-text">马泰拉→萨勒诺 约2h自驾；萨勒诺→罗马 Frecciarossa高铁约2h，€30-50</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="transport-strip">
-    <div class="tp-item"><span class="tp-icon">🚌</span>佛罗伦萨→锡耶纳 SITA巴士 1.5h（不通火车直线）</div>
-    <div class="tp-item"><span class="tp-icon">🚗</span>托斯卡纳乡村公路自驾极美（Val d'Orcia）</div>
-    <div class="tp-item"><span class="tp-icon">🚄</span>佛罗伦萨→罗马 高铁仅1.5h</div>
+  <div class="trans-summary">
+    <div class="ts-item"><span class="ts-icon">🚂</span>那不勒斯↔庞贝 环维苏威线 30min €2.8</div>
+    <div class="ts-item"><span class="ts-icon">⛴️</span>那不勒斯/索伦托↔卡普里 快船 40/25min</div>
+    <div class="ts-item"><span class="ts-icon">🚌</span>阿马尔菲沿岸 SITA巴士+渡轮，禁止自驾</div>
+    <div class="ts-item"><span class="ts-icon">🚗</span>马泰拉段必须租车</div>
   </div>
 </div>
 
 
-<!-- ══════════════════════════════════════════
-     MODULE 4：罗马 & 南意精华
-═══════════════════════════════════════════ -->
-<div class="section-wrap" id="mod4">
-  <div class="module-header" style="background:linear-gradient(135deg,#ce2b3708,#fff);">
-    <div class="module-index" style="background:linear-gradient(135deg,#ce2b37,#ef4444);">④</div>
-    <div class="module-meta">
-      <div class="module-label">Module 04 · 中部至南部</div>
-      <div class="module-title">🏛️ 永恒之城 · 南意精华</div>
-      <div class="module-tagline">罗马帝国遗迹 + 梵蒂冈圣地 + 披萨故乡 + 全球最美海岸，行程高潮板块</div>
+<!-- ═══════════════════════════════════
+     SEG 3：罗马  D10-D12
+═══════════════════════════════════ -->
+<div class="mod" id="seg3">
+  <div class="mod-head">
+    <div class="mod-top">
+      <div class="mod-num" style="background:linear-gradient(135deg,#c2410c,#f97316);">③</div>
+      <div class="mod-info">
+        <div class="mod-label">Segment 03 · Day 10–12</div>
+        <div class="mod-title">🏛️ 永恒之城 · 罗马</div>
+        <div class="mod-sub">古罗马帝国遗迹 · 梵蒂冈圣地 · 巴洛克喷泉广场</div>
+      </div>
     </div>
-    <div class="module-days"><div class="days-num">7</div><div class="days-label">天</div></div>
-  </div>
-
-  <div class="route-flow-block">
-    <div class="flow-title">动线</div>
-    <div class="flow-chain">
-      <span class="flow-city">🏛️ 罗马</span>
-      <span class="flow-time">（3天）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">🚄 高铁</span>
-      <span class="flow-time">（1h）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">🍕 那不勒斯</span>
-      <span class="flow-time">（1天，兼庞贝）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">🌊 阿马尔菲海岸</span>
-      <span class="flow-time">（1天）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">💎 卡普里岛</span>
-      <span class="flow-time">（1天）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">🪨 马泰拉</span>
-      <span class="flow-time">（1天，租车3h）</span>
+    <div class="mod-meta">
+      <span class="meta-chip">🚄 高铁抵达</span>
+      <span class="meta-chip">🚶 城区步行+地铁</span>
+      <span class="meta-chip">3天</span>
     </div>
   </div>
 
-  <div class="city-grid">
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">🐺</div>
-        <div><div class="city-name">罗马</div><div class="city-en">Roma</div></div>
+  <div class="route-bar">
+    <span class="rb-label">动线</span>
+    <span class="rb-city">🏛️ 古罗马遗址区</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">⛪ 梵蒂冈</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">🕍 巴洛克广场区</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">🚄 转佛罗伦萨</span><span class="rb-time">高铁1.5h</span>
+  </div>
+
+  <div class="days-wrap">
+    <!-- D10 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D10</div>
+        <div class="day-sub">罗马</div>
+        <div class="day-dot" style="background:#f97316;"></div>
       </div>
-      <div class="city-badges">
-        <span class="badge b-history">人文历史</span>
-        <span class="badge b-religion">宗教圣地</span>
-        <span class="badge b-art">艺术</span>
-      </div>
-      <p class="city-desc">永恒之城，西方文明的圆心。古罗马帝国、天主教教廷、文艺复兴艺术，三大文明在一座城市叠加2000年。全程徒步都是历史。</p>
-      <div class="must-see">
-        <div class="must-title">必游（至少3天）</div>
-        <ul class="must-list">
-          <li>梵蒂冈博物馆 + 西斯廷礼拜堂（米开朗基罗天顶画）</li>
-          <li>圣彼得大教堂 + 穹顶登顶（俯瞰广场）</li>
-          <li>斗兽场 + 古罗马广场 + 帕拉蒂尼山（同票，半天）</li>
-          <li>万神殿（免费入内）· 特雷维许愿池 · 西班牙广场</li>
-        </ul>
-      </div>
-    </div>
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">🍕</div>
-        <div><div class="city-name">那不勒斯</div><div class="city-en">Napoli</div></div>
-      </div>
-      <div class="city-badges">
-        <span class="badge b-food">美食发源地</span>
-        <span class="badge b-history">人文历史</span>
-      </div>
-      <p class="city-desc">混乱、嘈杂、真实，却是最有活力的意大利城市。披萨在此发明，街头小吃文化极盛，地下城市和考古博物馆藏有庞贝文物精华。</p>
-      <div class="must-see">
-        <div class="must-title">必游</div>
-        <ul class="must-list">
-          <li>L'Antica Pizzeria da Michele（正宗玛格丽特，仅2种pizza）</li>
-          <li>国立考古博物馆（庞贝出土文物全在这）</li>
-          <li>地下那不勒斯（2000年地下隧道系统）</li>
-          <li>庞贝古城（40分钟车程，火山掩埋的时间胶囊）</li>
-        </ul>
-      </div>
-    </div>
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">🚤</div>
-        <div><div class="city-name">阿马尔菲海岸</div><div class="city-en">Costiera Amalfitana</div></div>
-      </div>
-      <div class="city-badges">
-        <span class="badge b-sea">绝美海岸</span>
-        <span class="badge b-romance">浪漫度假</span>
-        <span class="badge b-nature">自然景观</span>
-      </div>
-      <p class="city-desc">全球最美海岸线TOP3，悬崖小镇层叠在蔚蓝海湾之上，柠檬树遍野。波西塔诺是最经典的打卡地，全程坐渡轮比走路舒服十倍。</p>
-      <div class="must-see">
-        <div class="must-title">必游</div>
-        <ul class="must-list">
-          <li>波西塔诺（悬崖小镇，拍照圣地）</li>
-          <li>阿马尔菲镇 + 圣安德烈大教堂</li>
-          <li>拉维洛（山顶花园音乐节，俯瞰视角最佳）</li>
-          <li>索伦托作为基地，性价比更高</li>
-        </ul>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">🏟️ 古罗马遗址全天</span>
+          <span class="dtag dtag-h">帝国遗迹</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">08:30</span><div class="sched-dot"></div><div class="sched-text"><b>斗兽场</b>（Colosseo）——提前网上购票，建议地下+竞技场地面联票，震撼感翻倍</div></div>
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text"><b>古罗马广场</b>（Foro Romano）+ <b>帕拉蒂尼山</b>——三处同票，帝国政治中心废墟漫步</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text"><b>卡拉卡拉浴场</b>（Terme di Caracalla）——罗马最大公共浴场遗址，夏季有歌剧演出</div></div>
+          <div class="sched-item"><span class="sched-time">傍晚</span><div class="sched-dot"></div><div class="sched-text"><b>阿文提诺山</b>——马耳他骑士团钥匙孔，透过小圆孔看到完美对齐的圣彼得穹顶</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text"><b>住历史中心</b>，推荐 Pantheon Inn / Hotel Campo de' Fiori / The First Roma Arte（高端），步行可达所有景点</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🎫</div>
+            <div class="info-content">
+              <div class="info-title">购票提示</div>
+              <div class="info-text">斗兽场+古罗马广场+帕拉蒂尼山 联票€18，提前在官网 coopculture.it 购票，现场排队很长</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">💎</div>
-        <div><div class="city-name">卡普里岛</div><div class="city-en">Capri</div></div>
+
+    <!-- D11 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D11</div>
+        <div class="day-sub">罗马</div>
+        <div class="day-dot" style="background:#f97316;"></div>
       </div>
-      <div class="city-badges">
-        <span class="badge b-sea">蓝洞奇观</span>
-        <span class="badge b-romance">奢华度假</span>
-        <span class="badge b-nature">自然奇观</span>
-      </div>
-      <p class="city-desc">地中海最奢华的度假岛，神奇蓝洞因海底折射呈现梦幻蓝色。Gucci/Dior在岛上开了度假旗舰，缆车上山俯瞰那不勒斯湾令人窒息。</p>
-      <div class="must-see">
-        <div class="must-title">必游</div>
-        <ul class="must-list">
-          <li>蓝洞 Grotta Azzurra（早8-10点最佳，受潮汐影响）</li>
-          <li>阿纳卡普里缆车 + 索拉罗山顶360°全景</li>
-          <li>卡普里小镇 + Piazzetta广场咖啡</li>
-        </ul>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">⛪ 梵蒂冈 全天</span>
+          <span class="dtag dtag-r">宗教圣地</span>
+          <span class="dtag dtag-t">艺术</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">08:00</span><div class="sched-dot"></div><div class="sched-text"><b>梵蒂冈博物馆</b>——馆藏700万件，核心是最后的画廊走廊+地图厅，需2-3h</div></div>
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text"><b>西斯廷礼拜堂</b>——米开朗基罗天顶画《创世纪》+ 祭坛《最后的审判》，禁止拍照，抬头看到脖子酸</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text"><b>圣彼得大教堂</b>——免费入内，米开朗基罗《圣殇》· 贝尔尼尼华盖 · 穹顶登顶（额外收费，551级台阶）</div></div>
+          <div class="sched-item"><span class="sched-time">傍晚</span><div class="sched-dot"></div><div class="sched-text"><b>圣天使堡</b>（Castel Sant'Angelo）——河边夜景，天使桥倒影</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text">续住罗马历史中心</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">⚠️</div>
+            <div class="info-content">
+              <div class="info-title">梵蒂冈必须预约</div>
+              <div class="info-text">提前2-4周在 museivaticani.va 购票；进教堂必须遮肩盖膝，夏天带围巾，否则不让进</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">🪨</div>
-        <div><div class="city-name">马泰拉</div><div class="city-en">Matera</div></div>
+
+    <!-- D12 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D12</div>
+        <div class="day-sub">罗马</div>
+        <div class="day-dot" style="background:#f97316;"></div>
       </div>
-      <div class="city-badges">
-        <span class="badge b-ancient">史前文明</span>
-        <span class="badge b-history">洞穴建筑</span>
-      </div>
-      <p class="city-desc">距今9000年的人类聚居地，石窟民居（Sassi）凿山而建，整座城市如蜂巢般层叠在峡谷之上。1994年欧洲文化之都，007《无暇赴死》取景地。</p>
-      <div class="must-see">
-        <div class="must-title">必游</div>
-        <ul class="must-list">
-          <li>萨西石窟区（UNESCO，夜晚打光后如外星世界）</li>
-          <li>岩石教堂 + 洞穴民宿体验（推荐住一晚）</li>
-          <li>对面悬崖观景台（最佳拍摄角度）</li>
-        </ul>
-      </div>
-    </div>
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">🌋</div>
-        <div><div class="city-name">庞贝</div><div class="city-en">Pompei</div></div>
-      </div>
-      <div class="city-badges">
-        <span class="badge b-ancient">考古遗址</span>
-        <span class="badge b-history">人文历史</span>
-      </div>
-      <p class="city-desc">公元79年维苏威火山爆发，2000人在数小时内被掩埋。街道、壁画、面包炉、酒馆，甚至遗体模型原样封存至今。真实的时间胶囊，震撼度超出想象。</p>
-      <div class="must-see">
-        <div class="must-title">必游</div>
-        <ul class="must-list">
-          <li>维苏威火山登顶（雇导游，1小时徒步）</li>
-          <li>古罗马浴场 · 圆形剧场 · 面包店（烤炉犹在）</li>
-          <li>遗体模型展（石膏倒模还原死亡瞬间）</li>
-        </ul>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">🏛️ 罗马漫游 → 转佛罗伦萨</span>
+          <span class="dtag dtag-h">广场喷泉</span>
+          <span class="dtag dtag-t">万神殿</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text"><b>万神殿</b>（Pantheon）——公元128年，世界保存最完整的古罗马建筑，免费入内（现需预约）</div></div>
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text"><b>特雷维许愿池</b>——抛硬币许愿，背对喷泉抛，传说可再返罗马</div></div>
+          <div class="sched-item"><span class="sched-time">中午</span><div class="sched-dot"></div><div class="sched-text"><b>纳沃纳广场</b>——贝尔尼尼四河喷泉，周边街头艺术家聚集，午餐</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text">搭高铁前往佛罗伦萨（Frecciarossa，约1.5h，€20-40）</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text"><b>住佛罗伦萨历史中心</b>，推荐 Hotel Davanzati / Soprarno Suites / Portrait Firenze（高端），需步行到主要景点</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🚄</div>
+            <div class="info-content">
+              <div class="info-title">交通</div>
+              <div class="info-text">罗马 Termini → 佛罗伦萨 SMN，Frecciarossa 高铁约1.5h，提前订最低€20起</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="transport-strip">
-    <div class="tp-item"><span class="tp-icon">🚄</span>罗马→那不勒斯 高铁仅1小时</div>
-    <div class="tp-item"><span class="tp-icon">🚂</span>那不勒斯→庞贝 环维苏威线火车 30min</div>
-    <div class="tp-item"><span class="tp-icon">⛴️</span>索伦托→卡普里 快船 40min</div>
-    <div class="tp-item"><span class="tp-icon">🚌</span>阿马尔菲沿岸 SITA巴士（山路窄，不建议自驾！）</div>
-    <div class="tp-item"><span class="tp-icon">🚗</span>那不勒斯/巴里→马泰拉 租车最方便</div>
+  <div class="trans-summary">
+    <div class="ts-item"><span class="ts-icon">🚇</span>罗马城区 地铁A/B线+步行，不推荐打车</div>
+    <div class="ts-item"><span class="ts-icon">🚄</span>罗马→佛罗伦萨 Frecciarossa 1.5h</div>
   </div>
 </div>
 
 
-<!-- ══════════════════════════════════════════
-     MODULE 5：西西里岛
-═══════════════════════════════════════════ -->
-<div class="section-wrap" id="mod5">
-  <div class="module-header" style="background:linear-gradient(135deg,#7e22ce08,#fff);">
-    <div class="module-index" style="background:linear-gradient(135deg,#7e22ce,#a855f7);">⑤</div>
-    <div class="module-meta">
-      <div class="module-label">Module 05 · 西西里岛</div>
-      <div class="module-title">🌴 西西里岛</div>
-      <div class="module-tagline">古希腊神庙 + 阿拉伯诺曼建筑 + 金色海滩，意大利最异域的终章</div>
+<!-- ═══════════════════════════════════
+     SEG 4：托斯卡纳  D13-D15
+═══════════════════════════════════ -->
+<div class="mod" id="seg4">
+  <div class="mod-head">
+    <div class="mod-top">
+      <div class="mod-num" style="background:linear-gradient(135deg,#b45309,#f59e0b);">④</div>
+      <div class="mod-info">
+        <div class="mod-label">Segment 04 · Day 13–15</div>
+        <div class="mod-title">🌿 托斯卡纳</div>
+        <div class="mod-sub">文艺复兴摇篮 · 中世纪古城 · 奇迹广场斜塔</div>
+      </div>
     </div>
-    <div class="module-days"><div class="days-num">3</div><div class="days-label">天</div></div>
-  </div>
-
-  <div class="route-flow-block">
-    <div class="flow-title">动线</div>
-    <div class="flow-chain">
-      <span class="flow-city">✈️ 飞往巴勒莫</span>
-      <span class="flow-time">（那不勒斯/罗马廉航1h）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">⛪ 巴勒莫</span>
-      <span class="flow-time">（1-2天）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">🏖️ 切法卢</span>
-      <span class="flow-time">（火车1h，1天）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">🏺 阿格里真托</span>
-      <span class="flow-time">（巴士2h，1天）</span>
-      <span class="flow-arrow">→</span>
-      <span class="flow-city">✈️ 卡塔尼亚离境</span>
+    <div class="mod-meta">
+      <span class="meta-chip">🚄 高铁抵达</span>
+      <span class="meta-chip">🚌 佛罗伦萨为基地</span>
+      <span class="meta-chip">3天</span>
     </div>
   </div>
 
-  <div class="city-grid">
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">🕌</div>
-        <div><div class="city-name">巴勒莫</div><div class="city-en">Palermo</div></div>
+  <div class="route-bar">
+    <span class="rb-label">动线</span>
+    <span class="rb-city">🎨 佛罗伦萨</span><span class="rb-time">（2天）</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">🚌 锡耶纳</span><span class="rb-time">1.5h一日游</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">🗼 比萨</span><span class="rb-time">高铁1h</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">🚄 转威尼斯</span><span class="rb-time">2h</span>
+  </div>
+
+  <div class="days-wrap">
+    <!-- D13 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D13</div>
+        <div class="day-sub">托斯卡纳</div>
+        <div class="day-dot" style="background:#f59e0b;"></div>
       </div>
-      <div class="city-badges">
-        <span class="badge b-religion">宗教建筑</span>
-        <span class="badge b-history">多元文明</span>
-        <span class="badge b-food">街头美食</span>
-      </div>
-      <p class="city-desc">希腊·罗马·阿拉伯·诺曼四大文明叠加，孕育出全球独一无二的"阿拉伯-诺曼"建筑风格，整体列入UNESCO遗产。街头市场是意大利最震撼的烟火气。</p>
-      <div class="must-see">
-        <div class="must-title">必游</div>
-        <ul class="must-list">
-          <li>卡佩拉帕拉提纳礼拜堂（拜占庭-诺曼黄金马赛克，震撼）</li>
-          <li>巴勒莫大教堂（外立面融合阿拉伯+诺曼+巴洛克）</li>
-          <li>巴拉罗市场（全意大利最混乱最真实的集市）</li>
-          <li>炸米饭团 Arancini · 牛肚包 Pani ca meusa</li>
-        </ul>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">🎨 佛罗伦萨 Day 1</span>
+          <span class="dtag dtag-t">文艺复兴</span>
+          <span class="dtag dtag-h">人文历史</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">08:30</span><div class="sched-dot"></div><div class="sched-text"><b>乌菲兹美术馆</b>——波提切利《维纳斯的诞生》《春》，达芬奇《天使报喜》，提前预约必须，建议3h</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text"><b>圣母百花大教堂</b>（Duomo）——布鲁内莱斯基穹顶登顶（463级台阶，排队需预约）</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text"><b>学院美术馆</b>——米开朗基罗大卫原作（高5.17米），提前预约</div></div>
+          <div class="sched-item"><span class="sched-time">傍晚</span><div class="sched-dot"></div><div class="sched-text"><b>米开朗基罗广场</b>日落——俯瞰全城，大卫青铜复制像，带酒来等日落的本地人</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text"><b>住佛罗伦萨老城区</b>，推荐在老桥/领主广场步行圈内，Hotel Davanzati 性价比佳，Portrait Firenze 为高端选择</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🍷</div>
+            <div class="info-content">
+              <div class="info-title">必吃</div>
+              <div class="info-text">佛罗伦萨牛排（T-bone，Buca Mario或Trattoria Mario）· 猪肉三明治 Lampredotto · Chianti红酒</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">🏖️</div>
-        <div><div class="city-name">切法卢</div><div class="city-en">Cefalù</div></div>
+
+    <!-- D14 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D14</div>
+        <div class="day-sub">托斯卡纳</div>
+        <div class="day-dot" style="background:#f59e0b;"></div>
       </div>
-      <div class="city-badges">
-        <span class="badge b-sea">海滩度假</span>
-        <span class="badge b-religion">宗教建筑</span>
-        <span class="badge b-nature">自然风光</span>
-      </div>
-      <p class="city-desc">西西里北海岸最美小镇，金色沙滩与雄伟诺曼大教堂在同一张照片里并存。没有巴勒莫的嘈杂，慢节奏度假，适合消磨一整个下午。</p>
-      <div class="must-see">
-        <div class="must-title">必游</div>
-        <ul class="must-list">
-          <li>切法卢大教堂（12世纪诺曼式，内部马赛克镶嵌画精美）</li>
-          <li>金色沙滩（海水清澈见底，可直接游泳）</li>
-          <li>攀爬"岩石"（La Rocca），山顶看全镇+大海全景</li>
-        </ul>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">🏰 锡耶纳 一日游 + 佛罗伦萨</span>
+          <span class="dtag dtag-h">中世纪古城</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text">SITA巴士前往<b>锡耶纳</b>（约1.5h），<b>田野广场</b>（Piazza del Campo）喝咖啡感受扇形广场氛围</div></div>
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text"><b>锡耶纳大教堂</b>（Duomo）——黑白大理石条纹外立面，内部镶嵌画地板精美绝伦</div></div>
+          <div class="sched-item"><span class="sched-time">中午</span><div class="sched-dot"></div><div class="sched-text">曼加塔楼登顶俯瞰（330级），午餐吃野猪肉酱意面</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text">返回佛罗伦萨，<b>老桥</b>（Ponte Vecchio）日落漫步，桥上金饰店橱窗</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text">续住佛罗伦萨；若想体验锡耶纳夜晚（城内游客散去极美），可住 Grand Hotel Continental Siena</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🚌</div>
+            <div class="info-content">
+              <div class="info-title">交通</div>
+              <div class="info-text">佛罗伦萨→锡耶纳 无直达火车，SITA巴士或FlixBus约1.5h；也可租车顺道游托斯卡纳乡村公路（Val d'Orcia）</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="city-item">
-      <div class="city-top">
-        <div class="city-emoji">🌅</div>
-        <div><div class="city-name">阿格里真托</div><div class="city-en">Agrigento</div></div>
+
+    <!-- D15 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D15</div>
+        <div class="day-sub">托斯卡纳</div>
+        <div class="day-dot" style="background:#f59e0b;"></div>
       </div>
-      <div class="city-badges">
-        <span class="badge b-ancient">古希腊神庙</span>
-        <span class="badge b-history">考古遗址</span>
-      </div>
-      <p class="city-desc">神殿之谷（Valle dei Templi）是全球保存最完好的古希腊神庙群，比希腊本土的还要完整。日落时金光打在神庙列柱上，视觉冲击力无与伦比。</p>
-      <div class="must-see">
-        <div class="must-title">必游</div>
-        <ul class="must-list">
-          <li>和谐神庙（保存最完好，公元前5世纪）</li>
-          <li>赫拉神庙（山脊上，俯瞰地中海）</li>
-          <li>宙斯神庙遗址（曾是全球最大希腊神庙）</li>
-          <li>日落后留下看夜间灯光版（极美）</li>
-        </ul>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">🗼 比萨 → 转威尼斯</span>
+          <span class="dtag dtag-h">世界遗产</span>
+          <span class="dtag dtag-r">宗教建筑</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text">高铁去比萨（1h），直奔<b>奇迹广场</b>——斜塔+大教堂+洗礼堂三件套，UNESCO遗产</div></div>
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text"><b>斜塔登顶</b>（294级螺旋阶梯，脚踩倾斜感奇特，俯瞰全城），需提前在官网预约</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text">从比萨搭高铁前往威尼斯（约2-2.5h，需在佛罗伦萨换车）</div></div>
+          <div class="sched-item"><span class="sched-time">傍晚</span><div class="sched-dot"></div><div class="sched-text">抵达威尼斯，水上巴士（Vaporetto）进城，傍晚大运河初印象</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text"><b>住威尼斯本岛</b>（贵但值），推荐 Hotel Danieli / Ca' Sagredo（大运河景），预算有限选 Locanda Vivaldi</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🚄</div>
+            <div class="info-content">
+              <div class="info-title">交通</div>
+              <div class="info-text">比萨→威尼斯 约2.5h高铁（佛罗伦萨换车）；威尼斯无汽车，进城靠水上巴士或贡多拉</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="transport-strip">
-    <div class="tp-item"><span class="tp-icon">✈️</span>那不勒斯/罗马→巴勒莫 廉航约1-1.5h（Ryanair/Vueling）</div>
-    <div class="tp-item"><span class="tp-icon">🚢</span>那不勒斯→巴勒莫 夜渡轮（10h，性价比高）</div>
-    <div class="tp-item"><span class="tp-icon">🚗</span>西西里岛内建议租车，公共交通班次少</div>
-    <div class="tp-item"><span class="tp-icon">✈️</span>卡塔尼亚机场离境（比巴勒莫更多国际航班）</div>
+  <div class="trans-summary">
+    <div class="ts-item"><span class="ts-icon">🚌</span>佛罗伦萨↔锡耶纳 SITA巴士 1.5h（无直达火车）</div>
+    <div class="ts-item"><span class="ts-icon">🚄</span>佛罗伦萨↔比萨 高铁 1h</div>
+    <div class="ts-item"><span class="ts-icon">🚄</span>比萨→威尼斯 高铁约2.5h（佛罗伦萨换车）</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     SEG 5：北部  D16-D18
+═══════════════════════════════════ -->
+<div class="mod" id="seg5">
+  <div class="mod-head">
+    <div class="mod-top">
+      <div class="mod-num" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);">⑤</div>
+      <div class="mod-info">
+        <div class="mod-label">Segment 05 · Day 16–18</div>
+        <div class="mod-title">🏔️ 北意精华</div>
+        <div class="mod-sub">水上威尼斯 · 彩色五渔村 · 科莫湖 · 米兰离境</div>
+      </div>
+    </div>
+    <div class="mod-meta">
+      <span class="meta-chip">💦 威尼斯入</span>
+      <span class="meta-chip">✈️ 米兰 MXP 离境</span>
+      <span class="meta-chip">3天+</span>
+    </div>
+  </div>
+
+  <div class="route-bar">
+    <span class="rb-label">动线</span>
+    <span class="rb-city">💦 威尼斯</span><span class="rb-time">（1-2天）</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">🌈 五渔村</span><span class="rb-time">高铁3h</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">⛵ 科莫湖</span><span class="rb-time">高铁3h</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">👔 米兰</span><span class="rb-time">1h</span>
+    <span class="rb-arr">→</span>
+    <span class="rb-city">✈️ MXP离境</span>
+  </div>
+
+  <div class="days-wrap">
+    <!-- D16 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D16</div>
+        <div class="day-sub">北部</div>
+        <div class="day-dot" style="background:#3b82f6;"></div>
+      </div>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">💦 威尼斯 全天</span>
+          <span class="dtag dtag-s">水城浪漫</span>
+          <span class="dtag dtag-h">历史建筑</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">06:30</span><div class="sched-dot"></div><div class="sched-text"><b>清晨的威尼斯</b>——游客未起，街巷空无一人，这才是真实的水城，建议早起漫步</div></div>
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text"><b>圣马可广场</b>+<b>总督府</b>（Palazzo Ducale）——叹息桥内部参观，了解威尼斯共和国历史，提前购票</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text"><b>贡多拉</b>——30-40min €80-90（2-6人分摊），傍晚光线最美</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text">水上巴士去<b>布拉诺彩色岛</b>（约45min），彩色房屋+蕾丝工艺</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text"><b>住威尼斯本岛</b>，推荐 Oltre Il Giardino（隐秘花园民宿）/ Hotel Donà Palace，大运河景房价值极高</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">⚠️</div>
+            <div class="info-content">
+              <div class="info-title">注意</div>
+              <div class="info-text">威尼斯行李需自己扛过无数座桥，建议用小轮箱；2024年起旺季日游需付€5进城费</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D17 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D17</div>
+        <div class="day-sub">北部</div>
+        <div class="day-dot" style="background:#3b82f6;"></div>
+      </div>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">🌈 五渔村 → 米兰</span>
+          <span class="dtag dtag-s">悬崖海景</span>
+          <span class="dtag dtag-n">徒步</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text">威尼斯高铁至拉斯佩齐亚（约3h，换乘1次），取存行李，购五渔村通票</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text"><b>区间火车</b>串联5村：蒙泰罗索→韦尔纳扎→科尔尼利亚→马纳罗拉→里奥马焦雷</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text"><b>海岸蓝色步道</b>徒步（韦尔纳扎→科尔尼利亚段最美，约1.5h）</div></div>
+          <div class="sched-item"><span class="sched-time">傍晚</span><div class="sched-dot"></div><div class="sched-text">马纳罗拉码头看<b>日落</b>，然后搭高铁前往米兰（约3h）</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">🏨</div>
+            <div class="info-content">
+              <div class="info-title">住宿</div>
+              <div class="info-text"><b>住米兰</b>，推荐 Excelsior Hotel Gallia（中央车站旁，豪华）/ Hotel Magna Pars（设计感）</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🎫</div>
+            <div class="info-content">
+              <div class="info-title">五渔村通票</div>
+              <div class="info-text">Cinque Terre Card 含区间火车+步道门票，€18.5/天，在拉斯佩齐亚站购买</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D18 -->
+    <div class="day-row">
+      <div class="day-left">
+        <div class="day-num">D18</div>
+        <div class="day-sub">北部</div>
+        <div class="day-dot" style="background:#3b82f6;"></div>
+      </div>
+      <div class="day-right">
+        <div class="day-city-line">
+          <span class="day-city">⛵ 科莫湖 → 👔 米兰 → ✈️ 离境</span>
+          <span class="dtag dtag-n">湖景</span>
+          <span class="dtag dtag-t">时尚艺术</span>
+        </div>
+        <div class="day-schedule">
+          <div class="sched-item"><span class="sched-time">上午</span><div class="sched-dot"></div><div class="sched-text">早车去科莫湖（米兰出发50min），渡轮游贝拉焦小镇，喝咖啡看山水</div></div>
+          <div class="sched-item"><span class="sched-time">中午</span><div class="sched-dot"></div><div class="sched-text">返回米兰，<b>米兰大教堂</b>（Duomo）——哥特式尖塔群，屋顶平台俯瞰全城</div></div>
+          <div class="sched-item"><span class="sched-time">下午</span><div class="sched-dot"></div><div class="sched-text">若有预约：<b>《最后的晚餐》</b>（Santa Maria delle Grazie，15人/批，必须提前3个月预约）</div></div>
+          <div class="sched-item"><span class="sched-time">傍晚</span><div class="sched-dot"></div><div class="sched-text">蒙特拿破仑大街最后血拼，或直奔 MXP 机场离境</div></div>
+        </div>
+        <div class="day-info-row">
+          <div class="info-block">
+            <div class="info-icon">✈️</div>
+            <div class="info-content">
+              <div class="info-title">离境机场</div>
+              <div class="info-text"><b>米兰马尔彭萨机场 MXP</b>，市区乘 Malpensa Express 约50min，€13；建议出发前3h到机场</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🎫</div>
+            <div class="info-content">
+              <div class="info-title">《最后的晚餐》</div>
+              <div class="info-text">提前3个月在 cenacolovinciano.vivaticket.com 抢票，每批仅15人，旺季极难订</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trans-summary">
+    <div class="ts-item"><span class="ts-icon">🚢</span>威尼斯城内 水上巴士Vaporetto，单次€9.5，24h通票€25</div>
+    <div class="ts-item"><span class="ts-icon">🚄</span>威尼斯→五渔村 高铁约3h（拉斯佩齐亚下）</div>
+    <div class="ts-item"><span class="ts-icon">🚄</span>五渔村→米兰 高铁约3h</div>
+    <div class="ts-item"><span class="ts-icon">🚂</span>米兰↔科莫湖 火车50min</div>
+    <div class="ts-item"><span class="ts-icon">🚆</span>米兰→MXP机场 Malpensa Express 50min</div>
   </div>
 </div>
 
 
 <!-- TIPS -->
-<div class="section-wrap" id="tips" style="overflow:visible;">
-  <div class="tips-bar">
-    <div class="tips-bar-title">💡 实用旅行贴士</div>
-    <div class="tips-grid">
-      <div class="tip">
-        <div class="tip-icon">📅</div>
-        <div class="tip-t">最佳季节</div>
-        <div class="tip-d">4-6月 / 9-10月最舒适。7-8月酷热且景点排队恐怖。南意+西西里冬季（12-2月）仍温暖，适合避人群。</div>
-      </div>
-      <div class="tip">
-        <div class="tip-icon">🎫</div>
-        <div class="tip-t">必须提前预约</div>
-        <div class="tip-d">《最后的晚餐》提前3个月！梵蒂冈西斯廷、乌菲兹、蓝洞、斗兽场均需提前预约，旺季现场无票。</div>
-      </div>
-      <div class="tip">
-        <div class="tip-icon">🚄</div>
-        <div class="tip-t">高铁订票</div>
-        <div class="tip-d">Trenitalia / Italo 提前1-2个月购买，二等舱票价可低至9欧。米兰↔罗马旺季需尽早锁票。</div>
-      </div>
-      <div class="tip">
-        <div class="tip-icon">🚗</div>
-        <div class="tip-t">租车建议</div>
-        <div class="tip-d">托斯卡纳乡村、西西里岛、马泰拉强烈建议租车。罗马/那不勒斯/威尼斯城区停车极难，不建议开车进城。</div>
-      </div>
-      <div class="tip">
-        <div class="tip-icon">🍝</div>
-        <div class="tip-t">饮食节奏</div>
-        <div class="tip-d">意大利人午饭13:00-15:00，晚饭20:00后。餐厅"关门时段"下午真的关门，别踩空。午餐避开游客餐厅，往小巷走。</div>
-      </div>
-      <div class="tip">
-        <div class="tip-icon">👟</div>
-        <div class="tip-t">穿着建议</div>
-        <div class="tip-d">进教堂必须遮肩盖膝，梵蒂冈查得很严。全程步行量巨大，舒适鞋比颜值更重要。夏季带一条薄围巾备用。</div>
-      </div>
+<div class="tips-wrap" id="tips">
+  <div class="tips-head"><h3>💡 TRAVEL TIPS · 关键贴士</h3></div>
+  <div class="tips-grid">
+    <div class="tip-item">
+      <div class="tip-icon">📅</div>
+      <div class="tip-t">最佳旅游季</div>
+      <div class="tip-d">4-6月、9-10月最适合。7-8月极热且人满为患；西西里冬季（12-2月）温暖，避开人群性价比最高。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">🎫</div>
+      <div class="tip-t">必须提前预约</div>
+      <div class="tip-d">《最后的晚餐》提前3个月！梵蒂冈博物馆、乌菲兹、斗兽场、蓝洞、斜塔登顶均需网上预约，旺季现场无票。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">🚄</div>
+      <div class="tip-t">高铁订票</div>
+      <div class="tip-d">Trenitalia / Italo 提前1-2个月购买，€9起。两家公司竞争，比价后选便宜的。Frecciarossa最快。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">🚗</div>
+      <div class="tip-t">租车须知</div>
+      <div class="tip-d">西西里岛、马泰拉、托斯卡纳乡村必须租车。ZTL限行区（历史中心）进入会被罚款，务必确认停车位置。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">💳</div>
+      <div class="tip-t">消费习惯</div>
+      <div class="tip-d">意大利小餐馆、市场多收现金，备€50-100现金备用。餐馆"Coperto"座位费€1-3/人是合法的，不是宰客。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">👟</div>
+      <div class="tip-t">穿着&入场</div>
+      <div class="tip-d">进所有教堂必须遮肩盖膝，梵蒂冈查得最严。夏天带薄围巾进教堂。全程步行量极大，鞋比颜值更重要。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">🍝</div>
+      <div class="tip-t">饮食节奏</div>
+      <div class="tip-d">意大利人午饭13:00-15:00，晚饭20:00后。避开景点正对面的餐厅，往小巷走一条街，价格减半口味翻倍。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">📱</div>
+      <div class="tip-t">实用App</div>
+      <div class="tip-d">Trenitalia / Italo（买火车票）· Maps.me（离线地图）· Google Translate（拍照翻译菜单）· Rome2rio（跨城交通查询）</div>
     </div>
   </div>
 </div>
 
 <footer>
-  🇮🇹 意大利15城深度动线攻略 &nbsp;·&nbsp; <span>北部 → 中部 → 南部 → 西西里</span> &nbsp;·&nbsp; Powered by OpenClaw
+  🇮🇹 意大利 18 天深度游 · <b>南→北完整行程</b> · 西西里出发 · 米兰收尾<br>
+  每日行程 + 住宿 + 交通 全覆盖 · Powered by OpenClaw
 </footer>
 
 <script>
-// Active nav highlight on scroll
-const sections = document.querySelectorAll('[id^="mod"],[id="overview"],[id="tips"]');
-const pills = document.querySelectorAll('.nav-pill');
+const navItems = document.querySelectorAll('.nav-item');
+const sections = ['seg1','seg2','seg3','seg4','seg5','tips'].map(id=>document.getElementById(id));
 window.addEventListener('scroll',()=>{
-  let cur='';
-  sections.forEach(s=>{if(s.offsetTop-80<=window.scrollY)cur=s.id;});
-  pills.forEach(p=>{
-    p.classList.toggle('active', p.getAttribute('href')==='#'+cur);
-  });
-});
+  let cur = sections[0].id;
+  sections.forEach(s=>{if(s && s.getBoundingClientRect().top < 80) cur = s.id;});
+  navItems.forEach(n=>n.classList.toggle('on', n.getAttribute('href')==='#'+cur));
+},{passive:true});
 </script>
 </body>
 </html>
