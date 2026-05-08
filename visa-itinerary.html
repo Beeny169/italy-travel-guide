@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>申根签证行程单 - Schengen Visa Itinerary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans SC', 'Arial', sans-serif;
+    font-size: 12px;
+    color: #1a1a1a;
+    background: #f0f0f0;
+    padding: 20px;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    margin: 0 auto 20px;
+    padding: 18mm 18mm 15mm;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+  }
+
+  /* ── 顶部标题区 ── */
+  .doc-header {
+    border: 2px solid #1a3a6e;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .doc-header-left { flex: 1; }
+  .doc-title-cn { font-size: 20px; font-weight: 700; color: #1a3a6e; letter-spacing: 2px; }
+  .doc-title-en { font-size: 13px; color: #555; margin-top: 3px; letter-spacing: 1px; }
+  .doc-header-right { text-align: right; font-size: 11px; color: #555; line-height: 1.8; }
+  .doc-num { font-size: 13px; font-weight: 700; color: #1a3a6e; }
+
+  /* ── 申请人信息 ── */
+  .info-section {
+    border: 1px solid #ccc;
+    margin-bottom: 14px;
+  }
+  .info-section-title {
+    background: #1a3a6e;
+    color: #fff;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+  }
+  .info-cell {
+    padding: 7px 12px;
+    border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+  }
+  .info-cell:nth-child(3n) { border-right: none; }
+  .info-label { font-size: 9px; color: #888; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 2px; }
+  .info-value { font-size: 12px; font-weight: 700; color: #1a1a1a; }
+  .info-value-en { font-size: 10px; color: #555; }
+
+  /* ── 行程摘要 ── */
+  .summary-bar {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    display: flex;
+    gap: 24px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .sum-item { text-align: center; }
+  .sum-num { font-size: 18px; font-weight: 700; color: #1a3a6e; }
+  .sum-label { font-size: 9px; color: #888; text-transform: uppercase; }
+
+  /* ── 行程表格 ── */
+  .itinerary-title {
+    background: #1a3a6e;
+    color: #fff;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+  }
+  thead tr {
+    background: #e8eef7;
+  }
+  th {
+    padding: 6px 8px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #1a3a6e;
+    border: 1px solid #c5cfe0;
+  }
+  td {
+    padding: 6px 8px;
+    border: 1px solid #ddd;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  tr:nth-child(even) { background: #fafbfd; }
+
+  .day-num {
+    font-weight: 700;
+    color: #1a3a6e;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .date-cell { white-space: nowrap; font-size: 10px; color: #444; }
+  .country-it { color: #009246; font-weight: 700; font-size: 10px; }
+  .country-fr { color: #002395; font-weight: 700; font-size: 10px; }
+  .city-name { font-weight: 700; font-size: 11px; }
+  .hotel-name { font-size: 10px; color: #333; }
+  .hotel-addr { font-size: 9px; color: #888; }
+  .transport-cell { font-size: 9.5px; color: #555; }
+  .transport-cell b { color: #1a3a6e; }
+  .activity-cell { font-size: 10px; color: #444; }
+
+  .row-transit {
+    background: #fffbf0 !important;
+  }
+  .row-france {
+    background: #f0f4ff !important;
+  }
+
+  /* ── 注释区 ── */
+  .notes-section {
+    margin-top: 14px;
+    border: 1px solid #ccc;
+  }
+  .notes-title {
+    background: #555;
+    color: #fff;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .notes-body { padding: 10px 12px; }
+  .note-item {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 10px;
+    color: #444;
+  }
+  .note-num { font-weight: 700; color: #1a3a6e; flex-shrink: 0; }
+
+  /* ── 签名区 ── */
+  .sign-section {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .sign-block {
+    flex: 1;
+    border: 1px solid #ccc;
+    padding: 10px 14px;
+  }
+  .sign-label { font-size: 10px; color: #888; margin-bottom: 20px; }
+  .sign-line { border-top: 1px solid #888; margin-top: 16px; padding-top: 4px; font-size: 9px; color: #aaa; text-align: center; }
+
+  /* ── 页脚 ── */
+  .page-footer {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 9px;
+    color: #aaa;
+    border-top: 1px solid #eee;
+    padding-top: 8px;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { box-shadow: none; margin: 0; padding: 15mm 15mm 12mm; }
+    .no-print { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 打印按钮 -->
+<div class="no-print" style="text-align:center;margin-bottom:16px;">
+  <button onclick="window.print()" style="padding:10px 28px;background:#1a3a6e;color:#fff;border:none;border-radius:6px;font-size:14px;cursor:pointer;font-family:inherit;">
+    🖨️ 打印 / 导出PDF
+  </button>
+  <p style="font-size:11px;color:#888;margin-top:6px;">建议用浏览器「打印→另存为PDF」，纸张选A4，去掉页眉页脚</p>
+</div>
+
+<!-- ═══════════════════ PAGE 1 ═══════════════════ -->
+<div class="page">
+
+  <!-- 标题 -->
+  <div class="doc-header">
+    <div class="doc-header-left">
+      <div class="doc-title-cn">申根签证出行行程单</div>
+      <div class="doc-title-en">SCHENGEN VISA TRAVEL ITINERARY / REISEPLAN</div>
+    </div>
+    <div class="doc-header-right">
+      <div class="doc-num">申请国 / Applying Country：意大利（Italy）</div>
+      签证类型 / Visa Type：C类短期申根签证<br>
+      出行人数 / Travelers：1人<br>
+      制表日期 / Date Prepared：2026年05月08日
+    </div>
+  </div>
+
+  <!-- 申请人信息 -->
+  <div class="info-section">
+    <div class="info-section-title">▌ 申请人信息 · APPLICANT INFORMATION</div>
+    <div class="info-grid">
+      <div class="info-cell">
+        <div class="info-label">中文姓名 / Name (Chinese)</div>
+        <div class="info-value">_______________</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-label">护照英文姓名 / Name (Passport)</div>
+        <div class="info-value">_______________</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-label">护照号码 / Passport No.</div>
+        <div class="info-value">_______________</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-label">国籍 / Nationality</div>
+        <div class="info-value">中国 / China</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-label">出生日期 / Date of Birth</div>
+        <div class="info-value">_______________</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-label">护照有效期 / Passport Expiry</div>
+        <div class="info-value">_______________</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-label">出发日期 / Departure Date</div>
+        <div class="info-value">2026年__月__日</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-label">回国日期 / Return Date</div>
+        <div class="info-value">2026年__月__日</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-label">联系电话 / Contact</div>
+        <div class="info-value">_______________</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 摘要 -->
+  <div class="summary-bar">
+    <div class="sum-item"><div class="sum-num">20</div><div class="sum-label">总天数</div></div>
+    <div class="sum-item"><div class="sum-num">14</div><div class="sum-label">意大利停留天数</div></div>
+    <div class="sum-item"><div class="sum-num">6</div><div class="sum-label">法国停留天数</div></div>
+    <div class="sum-item"><div class="sum-num">2</div><div class="sum-label">申根国家数</div></div>
+    <div class="sum-item"><div class="sum-num">意大利</div><div class="sum-label">主申请国（停留最多）</div></div>
+    <div class="sum-item"><div class="sum-num">卡塔尼亚</div><div class="sum-label">入境城市</div></div>
+    <div class="sum-item"><div class="sum-num">巴黎</div><div class="sum-label">出境城市</div></div>
+  </div>
+
+  <!-- 行程表格 Day 1-10 -->
+  <div class="itinerary-title">▌ 详细行程 · DETAILED ITINERARY（Day 1 – Day 10）</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:5%">天</th>
+        <th style="width:10%">日期</th>
+        <th style="width:8%">国家</th>
+        <th style="width:10%">城市</th>
+        <th style="width:28%">住宿酒店（名称 + 地址）</th>
+        <th style="width:20%">出行交通</th>
+        <th style="width:19%">主要活动</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="day-num">D1</td>
+        <td class="date-cell">__月__日<br>（周__）</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">卡塔尼亚<br><span style="font-size:9px;font-weight:400;">Catania</span></span></td>
+        <td>
+          <div class="hotel-name">Una Hotel Palace Catania</div>
+          <div class="hotel-addr">Via Etnea 218, 95131 Catania CT, Italia</div>
+        </td>
+        <td class="transport-cell"><b>国际航班</b><br>出发城市→卡塔尼亚<br>CTA 机场入境</td>
+        <td class="activity-cell">抵达·取行李·入住·休整</td>
+      </tr>
+      <tr>
+        <td class="day-num">D2</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">阿格里真托<br><span style="font-size:9px;font-weight:400;">Agrigento</span></span></td>
+        <td>
+          <div class="hotel-name">Colleverde Park Hotel</div>
+          <div class="hotel-addr">Via dei Templi, 92100 Agrigento AG, Italia</div>
+        </td>
+        <td class="transport-cell"><b>租车自驾</b><br>卡塔尼亚→阿格里真托<br>A19高速，约2.5h</td>
+        <td class="activity-cell">神殿之谷·和谐神庙·日落参观</td>
+      </tr>
+      <tr>
+        <td class="day-num">D3</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">巴勒莫<br><span style="font-size:9px;font-weight:400;">Palermo</span></span></td>
+        <td>
+          <div class="hotel-name">Palazzo Brunaccini</div>
+          <div class="hotel-addr">Vicolo Brunaccini 2, 90133 Palermo PA, Italia</div>
+        </td>
+        <td class="transport-cell"><b>租车自驾</b><br>阿格里真托→巴勒莫<br>SS121，约2h</td>
+        <td class="activity-cell">巴拉罗市场·巴勒莫大教堂</td>
+      </tr>
+      <tr>
+        <td class="day-num">D4</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">巴勒莫 / 切法卢<br><span style="font-size:9px;font-weight:400;">Palermo / Cefalù</span></span></td>
+        <td>
+          <div class="hotel-name">（夜渡轮·船舱）</div>
+          <div class="hotel-addr">GNV Ferry: Palermo Port → Napoli</div>
+        </td>
+        <td class="transport-cell"><b>夜渡轮</b><br>巴勒莫港→那不勒斯<br>GNV / Tirrenia，约10.5h</td>
+        <td class="activity-cell">切法卢大教堂·海滩·夜乘渡轮</td>
+      </tr>
+      <tr class="row-transit">
+        <td class="day-num">D5</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">那不勒斯<br><span style="font-size:9px;font-weight:400;">Napoli</span></span></td>
+        <td>
+          <div class="hotel-name">Hotel Costantinopoli 104</div>
+          <div class="hotel-addr">Via S. Maria di Costantinopoli 104, 80138 Napoli NA, Italia</div>
+        </td>
+        <td class="transport-cell"><b>渡轮抵达</b><br>那不勒斯港入港<br>约07:00–08:00抵达</td>
+        <td class="activity-cell">庞贝古城·国立考古博物馆·披萨</td>
+      </tr>
+      <tr>
+        <td class="day-num">D6</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">卡普里岛<br><span style="font-size:9px;font-weight:400;">Capri</span></span></td>
+        <td>
+          <div class="hotel-name">Hotel Quisisana Capri</div>
+          <div class="hotel-addr">Via Camerelle 2, 80073 Capri NA, Italia</div>
+        </td>
+        <td class="transport-cell"><b>高速轮船</b><br>那不勒斯→卡普里<br>Molo Beverello，约40min</td>
+        <td class="activity-cell">蓝洞·阿纳卡普里缆车·山顶观景</td>
+      </tr>
+      <tr>
+        <td class="day-num">D7</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">索伦托 / 阿马尔菲<br><span style="font-size:9px;font-weight:400;">Sorrento / Amalfi</span></span></td>
+        <td>
+          <div class="hotel-name">Hotel Antiche Mura Sorrento</div>
+          <div class="hotel-addr">Via Fuorimura 7, 80067 Sorrento NA, Italia</div>
+        </td>
+        <td class="transport-cell"><b>轮船 + 巴士</b><br>卡普里→索伦托（快船25min）<br>SITA巴士沿海岸</td>
+        <td class="activity-cell">波西塔诺·阿马尔菲海岸·拉维洛</td>
+      </tr>
+      <tr>
+        <td class="day-num">D8</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">马泰拉<br><span style="font-size:9px;font-weight:400;">Matera</span></span></td>
+        <td>
+          <div class="hotel-name">Sextantio Le Grotte della Civita</div>
+          <div class="hotel-addr">Via Civita 28, 75100 Matera MT, Italia</div>
+        </td>
+        <td class="transport-cell"><b>租车自驾</b><br>索伦托→那不勒斯取车<br>→马泰拉，约3.5h</td>
+        <td class="activity-cell">萨西石窟区·岩石教堂·夜景观赏</td>
+      </tr>
+      <tr>
+        <td class="day-num">D9</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">罗马<br><span style="font-size:9px;font-weight:400;">Roma</span></span></td>
+        <td>
+          <div class="hotel-name">Hotel Campo de' Fiori</div>
+          <div class="hotel-addr">Via del Biscione 6, 00186 Roma RM, Italia</div>
+        </td>
+        <td class="transport-cell"><b>自驾 + 高铁</b><br>马泰拉→萨勒诺还车<br>高铁 Salerno→Roma，约2h</td>
+        <td class="activity-cell">抵达罗马·特雷维许愿池·晚餐</td>
+      </tr>
+      <tr>
+        <td class="day-num">D10</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">罗马<br><span style="font-size:9px;font-weight:400;">Roma</span></span></td>
+        <td>
+          <div class="hotel-name">Hotel Campo de' Fiori</div>
+          <div class="hotel-addr">Via del Biscione 6, 00186 Roma RM, Italia</div>
+        </td>
+        <td class="transport-cell"><b>城内交通</b><br>地铁A/B线 + 步行</td>
+        <td class="activity-cell">斗兽场·古罗马广场·帕拉蒂尼山</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer">第 1 页 / Page 1 of 2 &nbsp;|&nbsp; 申请人姓名：_______________ &nbsp;|&nbsp; 护照号：_______________</div>
+</div>
+
+
+<!-- ═══════════════════ PAGE 2 ═══════════════════ -->
+<div class="page">
+
+  <!-- 续表标题 -->
+  <div style="background:#1a3a6e;color:#fff;padding:6px 12px;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:0;">
+    ▌ 详细行程（续）· DETAILED ITINERARY CONTINUED（Day 11 – Day 20）
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:5%">天</th>
+        <th style="width:10%">日期</th>
+        <th style="width:8%">国家</th>
+        <th style="width:10%">城市</th>
+        <th style="width:28%">住宿酒店（名称 + 地址）</th>
+        <th style="width:20%">出行交通</th>
+        <th style="width:19%">主要活动</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="day-num">D11</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">罗马<br><span style="font-size:9px;font-weight:400;">Roma</span></span></td>
+        <td>
+          <div class="hotel-name">Hotel Campo de' Fiori</div>
+          <div class="hotel-addr">Via del Biscione 6, 00186 Roma RM, Italia</div>
+        </td>
+        <td class="transport-cell"><b>城内交通</b><br>地铁A线 + 步行</td>
+        <td class="activity-cell">梵蒂冈博物馆·西斯廷礼拜堂·圣彼得大教堂</td>
+      </tr>
+      <tr>
+        <td class="day-num">D12</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">罗马<br><span style="font-size:9px;font-weight:400;">Roma</span></span></td>
+        <td>
+          <div class="hotel-name">Hotel Campo de' Fiori</div>
+          <div class="hotel-addr">Via del Biscione 6, 00186 Roma RM, Italia</div>
+        </td>
+        <td class="transport-cell"><b>城内交通</b><br>步行为主</td>
+        <td class="activity-cell">万神殿·纳沃纳广场·西班牙广场</td>
+      </tr>
+      <tr>
+        <td class="day-num">D13</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">佛罗伦萨<br><span style="font-size:9px;font-weight:400;">Firenze</span></span></td>
+        <td>
+          <div class="hotel-name">Hotel Davanzati</div>
+          <div class="hotel-addr">Via Porta Rossa 5, 50123 Firenze FI, Italia</div>
+        </td>
+        <td class="transport-cell"><b>高速列车</b><br>Roma Termini→Firenze SMN<br>Frecciarossa，约1.5h</td>
+        <td class="activity-cell">乌菲兹美术馆·圣母百花大教堂</td>
+      </tr>
+      <tr>
+        <td class="day-num">D14</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">佛罗伦萨 / 锡耶纳<br><span style="font-size:9px;font-weight:400;">Firenze / Siena</span></span></td>
+        <td>
+          <div class="hotel-name">Hotel Davanzati</div>
+          <div class="hotel-addr">Via Porta Rossa 5, 50123 Firenze FI, Italia</div>
+        </td>
+        <td class="transport-cell"><b>SITA巴士</b><br>Firenze→Siena，约1.5h<br>当日往返</td>
+        <td class="activity-cell">锡耶纳田野广场·大教堂·曼加塔楼</td>
+      </tr>
+      <tr>
+        <td class="day-num">D15</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">比萨 / 威尼斯<br><span style="font-size:9px;font-weight:400;">Pisa / Venezia</span></span></td>
+        <td>
+          <div class="hotel-name">Hotel Donà Palace Venezia</div>
+          <div class="hotel-addr">Calle del Traghetto 4662, 30121 Venezia VE, Italia</div>
+        </td>
+        <td class="transport-cell"><b>高速列车</b><br>Firenze→Pisa（1h）<br>Pisa→Venezia（2.5h）</td>
+        <td class="activity-cell">比萨斜塔·奇迹广场·傍晚抵威尼斯</td>
+      </tr>
+      <tr>
+        <td class="day-num">D16</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">威尼斯<br><span style="font-size:9px;font-weight:400;">Venezia</span></span></td>
+        <td>
+          <div class="hotel-name">Hotel Donà Palace Venezia</div>
+          <div class="hotel-addr">Calle del Traghetto 4662, 30121 Venezia VE, Italia</div>
+        </td>
+        <td class="transport-cell"><b>水上巴士</b><br>Vaporetto 1/2号线<br>城内水路交通</td>
+        <td class="activity-cell">圣马可广场·总督府·贡多拉·布拉诺岛</td>
+      </tr>
+      <tr>
+        <td class="day-num">D17</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">米兰<br><span style="font-size:9px;font-weight:400;">Milano</span></span></td>
+        <td>
+          <div class="hotel-name">Excelsior Hotel Gallia Milano</div>
+          <div class="hotel-addr">Piazza Duca d'Aosta 9, 20124 Milano MI, Italia</div>
+        </td>
+        <td class="transport-cell"><b>高速列车</b><br>Venezia Santa Lucia→Milano Centrale<br>Frecciarossa，约2.5h</td>
+        <td class="activity-cell">米兰大教堂·艾曼纽二世拱廊·晚餐</td>
+      </tr>
+      <tr>
+        <td class="day-num">D18</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-it">🇮🇹 意大利</span></td>
+        <td><span class="city-name">米兰 / 科莫湖<br><span style="font-size:9px;font-weight:400;">Milano / Como</span></span></td>
+        <td>
+          <div class="hotel-name">Excelsior Hotel Gallia Milano</div>
+          <div class="hotel-addr">Piazza Duca d'Aosta 9, 20124 Milano MI, Italia</div>
+        </td>
+        <td class="transport-cell"><b>区间列车</b><br>Milano Centrale→Como（50min）<br>当日往返</td>
+        <td class="activity-cell">科莫湖·贝拉焦小镇·米兰购物</td>
+      </tr>
+      <tr class="row-france">
+        <td class="day-num">D19</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-fr">🇫🇷 法国</span></td>
+        <td><span class="city-name">巴黎<br><span style="font-size:9px;font-weight:400;">Paris</span></span></td>
+        <td>
+          <div class="hotel-name">Hôtel des Grands Boulevards</div>
+          <div class="hotel-addr">17 Boulevard Poissonnière, 75002 Paris, France</div>
+        </td>
+        <td class="transport-cell"><b>航班</b><br>Milan MXP → Paris CDG<br>约1.5h飞行</td>
+        <td class="activity-cell">抵达巴黎·入住·塞纳河畔散步</td>
+      </tr>
+      <tr class="row-france">
+        <td class="day-num">D20</td>
+        <td class="date-cell">__月__日</td>
+        <td><span class="country-fr">🇫🇷 法国</span></td>
+        <td><span class="city-name">巴黎<br><span style="font-size:9px;font-weight:400;">Paris</span></span></td>
+        <td>
+          <div class="hotel-name">Hôtel des Grands Boulevards</div>
+          <div class="hotel-addr">17 Boulevard Poissonnière, 75002 Paris, France</div>
+        </td>
+        <td class="transport-cell"><b>城内交通</b><br>Metro + RER<br>回程：CDG → 出发地</td>
+        <td class="activity-cell">埃菲尔铁塔·卢浮宫·凯旋门·离境</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 备注 -->
+  <div class="notes-section">
+    <div class="notes-title">▌ 备注说明 · NOTES</div>
+    <div class="notes-body">
+      <div class="note-item">
+        <span class="note-num">①</span>
+        <span>本行程意大利停留 <b>18天</b>，法国停留 <b>2天</b>，主要目的地为意大利，故向意大利驻华大使馆申请申根签证，符合"向主要目的地国申请"原则。</span>
+      </div>
+      <div class="note-item">
+        <span class="note-num">②</span>
+        <span>入境口岸：意大利卡塔尼亚机场（Catania Fontanarossa Airport, CTA）；出境口岸：法国巴黎戴高乐机场（Paris Charles de Gaulle, CDG）。</span>
+      </div>
+      <div class="note-item">
+        <span class="note-num">③</span>
+        <span>D4夜间乘坐渡轮（巴勒莫→那不勒斯），以船舱作为当晚住宿，D5清晨抵达；此安排属正常旅行交通，非无住宿情况。</span>
+      </div>
+      <div class="note-item">
+        <span class="note-num">④</span>
+        <span>所有酒店均已（或将）完成预订，可提供预订确认单（Booking Confirmation）作为附件材料；机票（含回程）均已预订，可提供机票预订记录。</span>
+      </div>
+      <div class="note-item">
+        <span class="note-num">⑤</span>
+        <span>本次旅行为纯旅游目的，无商务、学习或其他活动；申请人全程自费，具备充足资金保障（见银行流水及存款证明）。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 签名 -->
+  <div class="sign-section">
+    <div class="sign-block">
+      <div class="sign-label">申请人声明：本人保证以上行程信息真实准确，如有变动将及时更新。<br>I hereby declare that the above itinerary is true and accurate.</div>
+      <div class="sign-line">申请人签名 / Applicant Signature &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 日期 / Date: ___________</div>
+    </div>
+    <div class="sign-block" style="max-width:200px;">
+      <div class="sign-label">官方使用 / Official Use Only</div>
+      <div style="height:40px;"></div>
+      <div class="sign-line">签证官签字 / Visa Officer</div>
+    </div>
+  </div>
+
+  <div class="page-footer">第 2 页 / Page 2 of 2 &nbsp;|&nbsp; 申请人姓名：_______________ &nbsp;|&nbsp; 护照号：_______________ &nbsp;|&nbsp; 意大利申根签证申请</div>
+</div>
+
+</body>
+</html>
